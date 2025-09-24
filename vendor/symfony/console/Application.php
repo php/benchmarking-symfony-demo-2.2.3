@@ -989,7 +989,7 @@ class Application implements ResetInterface
                     $sttyMode = shell_exec('stty -g');
 
                     foreach ([\SIGINT, \SIGTERM] as $signal) {
-                        $this->signalRegistry->register($signal, static function () use ($sttyMode) {
+                        $this->signalRegistry->register($signal, function () use ($sttyMode) {
                             shell_exec('stty '.$sttyMode);
                         });
                     }

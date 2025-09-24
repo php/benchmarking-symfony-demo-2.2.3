@@ -14,7 +14,7 @@ namespace Symfony\Component\DependencyInjection\Loader\Configurator;
 use Symfony\Bundle\FrameworkBundle\Secrets\DotenvVault;
 use Symfony\Bundle\FrameworkBundle\Secrets\SodiumVault;
 
-return static function (ContainerConfigurator $container) {
+return function (ContainerConfigurator $container) {
     $container->services()
         ->set('secrets.vault', SodiumVault::class)
             ->args([

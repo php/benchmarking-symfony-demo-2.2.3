@@ -491,7 +491,7 @@ class RecursiveContextualValidator implements ContextualValidatorInterface
                 }
 
                 if ($propertyMetadata instanceof GetterMetadata) {
-                    $propertyValue = new LazyProperty(static function () use ($propertyMetadata, $object) {
+                    $propertyValue = new LazyProperty(function () use ($propertyMetadata, $object) {
                         return $propertyMetadata->getPropertyValue($object);
                     });
                 } else {

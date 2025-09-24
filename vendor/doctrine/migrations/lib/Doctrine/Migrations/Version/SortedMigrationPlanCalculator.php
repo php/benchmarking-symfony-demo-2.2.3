@@ -53,17 +53,17 @@ final class SortedMigrationPlanCalculator implements MigrationPlanCalculator
     public function getPlanForVersions(array $versions, string $direction): MigrationPlanList
     {
         $migrationsToCheck   = $this->arrangeMigrationsForDirection($direction, $this->getMigrations());
-        $availableMigrations = array_filter($migrationsToCheck, static function (AvailableMigration $availableMigration) use ($versions): bool {
+        $availableMigrations = array_filter($migrationsToCheck, function (AvailableMigration $availableMigration) use ($versions): bool {
             // in_array third parameter is intentionally false to force object to string casting
             return in_array($availableMigration->getVersion(), $versions, false);
         });
 
-        $planItems = array_map(static function (AvailableMigration $availableMigration) use ($direction): MigrationPlan {
+        $planItems = array_map(function (AvailableMigration $availableMigration) use ($direction): MigrationPlan {
             return new MigrationPlan($availableMigration->getVersion(), $availableMigration->getMigration(), $direction);
         }, $availableMigrations);
 
         if (count($planItems) !== count($versions)) {
-            $plannedVersions = array_map(static function (MigrationPlan $migrationPlan): Version {
+            $plannedVersions = array_map(function (MigrationPlan $migrationPlan): Version {
                 return $migrationPlan->getVersion();
             }, $planItems);
             $diff            = array_diff($versions, $plannedVersions);
@@ -89,7 +89,7 @@ final class SortedMigrationPlanCalculator implements MigrationPlanCalculator
 
         $toExecute = $this->findMigrationsToExecute($to, $migrationsToCheck, $direction, $executedMigrations);
 
-        return new MigrationPlanList(array_map(static function (AvailableMigration $migration) use ($direction): MigrationPlan {
+        return new MigrationPlanList(array_map(function (AvailableMigration $migration) use ($direction): MigrationPlan {
             return new MigrationPlan($migration->getVersion(), $migration->getMigration(), $direction);
         }, $toExecute), $direction);
     }

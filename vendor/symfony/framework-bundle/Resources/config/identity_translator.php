@@ -14,7 +14,7 @@ namespace Symfony\Component\DependencyInjection\Loader\Configurator;
 use Symfony\Component\Translation\IdentityTranslator;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-return static function (ContainerConfigurator $container) {
+return function (ContainerConfigurator $container) {
     $container->services()
         ->set('translator', IdentityTranslator::class)
         ->alias(TranslatorInterface::class, 'translator')

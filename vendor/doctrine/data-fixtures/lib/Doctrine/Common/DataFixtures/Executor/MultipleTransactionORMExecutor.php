@@ -15,13 +15,13 @@ final class MultipleTransactionORMExecutor extends AbstractExecutor
     {
         $executor = $this;
         if ($append === false) {
-            $this->em->wrapInTransaction(static function () use ($executor) {
+            $this->em->wrapInTransaction(function () use ($executor) {
                 $executor->purge();
             });
         }
 
         foreach ($fixtures as $fixture) {
-            $this->em->wrapInTransaction(static function (EntityManagerInterface $em) use ($executor, $fixture) {
+            $this->em->wrapInTransaction(function (EntityManagerInterface $em) use ($executor, $fixture) {
                 $executor->load($em, $fixture);
             });
         }

@@ -57,7 +57,7 @@ class Hydrator
 
     public static function getHydrator($class)
     {
-        $baseHydrator = self::$hydrators['stdClass'] ??= static function ($properties, $objects) {
+        $baseHydrator = self::$hydrators['stdClass'] ??= function ($properties, $objects) {
             foreach ($properties as $name => $values) {
                 foreach ($values as $i => $v) {
                     $objects[$i]->$name = $v;
@@ -78,7 +78,7 @@ class Hydrator
                 });
 
             case 'SplObjectStorage':
-                return static function ($properties, $objects) {
+                return function ($properties, $objects) {
                     foreach ($properties as $name => $values) {
                         if ("\0" === $name) {
                             foreach ($values as $i => $v) {
@@ -105,7 +105,7 @@ class Hydrator
             case 'ArrayObject':
                 $constructor = $classReflector->getConstructor()->invokeArgs(...);
 
-                return static function ($properties, $objects) use ($constructor) {
+                return function ($properties, $objects) use ($constructor) {
                     foreach ($properties as $name => $values) {
                         if ("\0" !== $name) {
                             foreach ($values as $i => $v) {
@@ -138,7 +138,7 @@ class Hydrator
             return $baseHydrator;
         }
 
-        return static function ($properties, $objects) use ($propertySetters) {
+        return function ($properties, $objects) use ($propertySetters) {
             foreach ($properties as $name => $values) {
                 if ($setValue = $propertySetters[$name] ?? null) {
                     foreach ($values as $i => $v) {
@@ -180,7 +180,7 @@ class Hydrator
                 });
 
             case 'SplObjectStorage':
-                return static function ($properties, $object) {
+                return function ($properties, $object) {
                     foreach ($properties as $name => &$value) {
                         if ("\0" !== $name) {
                             $object->$name = $value;
@@ -204,7 +204,7 @@ class Hydrator
             case 'ArrayObject':
                 $constructor = $classReflector->getConstructor()->invokeArgs(...);
 
-                return static function ($properties, $object) use ($constructor) {
+                return function ($properties, $object) use ($constructor) {
                     foreach ($properties as $name => &$value) {
                         if ("\0" === $name) {
                             $constructor($object, $value);
@@ -242,7 +242,7 @@ class Hydrator
             return $baseHydrator;
         }
 
-        return static function ($properties, $object) use ($propertySetters) {
+        return function ($properties, $object) use ($propertySetters) {
             foreach ($properties as $name => &$value) {
                 if ($setValue = $propertySetters[$name] ?? null) {
                     $setValue($object, $value);

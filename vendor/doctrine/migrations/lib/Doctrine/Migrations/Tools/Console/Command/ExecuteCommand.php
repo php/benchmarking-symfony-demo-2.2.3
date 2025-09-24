@@ -142,7 +142,7 @@ EOT
         }
 
         $planCalculator = $this->getDependencyFactory()->getMigrationPlanCalculator();
-        $plan           = $planCalculator->getPlanForVersions(array_map(static function (string $version): Version {
+        $plan           = $planCalculator->getPlanForVersions(array_map(function (string $version): Version {
             return new Version($version);
         }, $versions), $direction);
 

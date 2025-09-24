@@ -330,7 +330,7 @@ abstract class AbstractQuery
         $key = Query\Parameter::normalizeName($key);
 
         $filteredParameters = $this->parameters->filter(
-            static function (Query\Parameter $parameter) use ($key): bool {
+            function (Query\Parameter $parameter) use ($key): bool {
                 $parameterName = $parameter->getName();
 
                 return $key === $parameterName;
@@ -1186,7 +1186,7 @@ abstract class AbstractQuery
             $this->setParameters($parameters);
         }
 
-        $setCacheEntry = static function ($data): void {
+        $setCacheEntry = function ($data): void {
         };
 
         if ($this->_hydrationCacheProfile !== null) {
@@ -1204,7 +1204,7 @@ abstract class AbstractQuery
                 $result = [];
             }
 
-            $setCacheEntry = static function ($data) use ($cache, $result, $cacheItem, $realCacheKey): void {
+            $setCacheEntry = function ($data) use ($cache, $result, $cacheItem, $realCacheKey): void {
                 $cache->save($cacheItem->set($result + [$realCacheKey => $data]));
             };
         }

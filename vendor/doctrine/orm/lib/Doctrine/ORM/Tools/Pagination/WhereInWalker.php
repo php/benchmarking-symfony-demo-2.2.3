@@ -146,7 +146,7 @@ class WhereInWalker extends TreeWalkerAdapter
             ->getEntityManager()
             ->getConnection();
 
-        $query->setParameter(self::PAGINATOR_ID_ALIAS, array_map(static function ($id) use ($connection, $type) {
+        $query->setParameter(self::PAGINATOR_ID_ALIAS, array_map(function ($id) use ($connection, $type) {
             return $connection->convertToDatabaseValue($id, $type);
         }, $identifiers));
     }

@@ -78,7 +78,7 @@ class PropertyAccessDecorator implements ChoiceListFactoryInterface
 
         if ($filter instanceof PropertyPath) {
             $accessor = $this->propertyAccessor;
-            $filter = static function ($choice) use ($accessor, $filter) {
+            $filter = function ($choice) use ($accessor, $filter) {
                 return (\is_object($choice) || \is_array($choice)) && $accessor->getValue($choice, $filter);
             };
         }
@@ -109,7 +109,7 @@ class PropertyAccessDecorator implements ChoiceListFactoryInterface
 
         if ($filter instanceof PropertyPath) {
             $accessor = $this->propertyAccessor;
-            $filter = static function ($choice) use ($accessor, $filter) {
+            $filter = function ($choice) use ($accessor, $filter) {
                 return (\is_object($choice) || \is_array($choice)) && $accessor->getValue($choice, $filter);
             };
         }
@@ -186,7 +186,7 @@ class PropertyAccessDecorator implements ChoiceListFactoryInterface
         }
 
         if ($labelTranslationParameters instanceof PropertyPath) {
-            $labelTranslationParameters = static function ($choice) use ($accessor, $labelTranslationParameters) {
+            $labelTranslationParameters = function ($choice) use ($accessor, $labelTranslationParameters) {
                 return $accessor->getValue($choice, $labelTranslationParameters);
             };
         }

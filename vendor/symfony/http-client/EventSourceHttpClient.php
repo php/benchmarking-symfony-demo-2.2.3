@@ -68,7 +68,7 @@ final class EventSourceHttpClient implements HttpClientInterface, ResetInterface
             }
         }
 
-        return new AsyncResponse($this->client, $method, $url, $options, static function (ChunkInterface $chunk, AsyncContext $context) use ($state, $method, $url, $options) {
+        return new AsyncResponse($this->client, $method, $url, $options, function (ChunkInterface $chunk, AsyncContext $context) use ($state, $method, $url, $options) {
             if (null !== $state->buffer) {
                 $context->setInfo('reconnection_time', $state->reconnectionTime);
                 $isTimeout = false;

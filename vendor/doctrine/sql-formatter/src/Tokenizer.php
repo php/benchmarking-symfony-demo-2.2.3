@@ -967,7 +967,7 @@ final class Tokenizer
      */
     private function quoteRegex(array $strings): array
     {
-        return array_map(static function (string $string): string {
+        return array_map(function (string $string): string {
             return preg_quote($string, '/');
         }, $strings);
     }

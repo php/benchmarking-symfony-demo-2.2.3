@@ -94,7 +94,7 @@ class ListUsersCommand extends Command
         // Use ->findBy() instead of ->findAll() to allow result sorting and limiting
         $allUsers = $this->users->findBy([], ['id' => 'DESC'], $maxResults);
 
-        $createUserArray = static function (User $user) {
+        $createUserArray = function (User $user) {
             return [
                 $user->getId(),
                 $user->getFullName(),

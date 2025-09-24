@@ -72,7 +72,7 @@ class SerializerErrorRenderer implements ErrorRendererInterface
 
     public static function getPreferredFormat(RequestStack $requestStack): \Closure
     {
-        return static function () use ($requestStack) {
+        return function () use ($requestStack) {
             if (!$request = $requestStack->getCurrentRequest()) {
                 throw new NotEncodableValueException();
             }

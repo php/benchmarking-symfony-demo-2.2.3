@@ -149,7 +149,7 @@ abstract class SQLFilter
         $param      = $this->parameters[$name];
         $connection = $this->em->getConnection();
 
-        $quoted = array_map(static function ($value) use ($connection, $param) {
+        $quoted = array_map(function ($value) use ($connection, $param) {
             return $connection->quote($value, $param['type']);
         }, $param['value']);
 

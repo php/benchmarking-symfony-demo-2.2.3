@@ -99,7 +99,7 @@ final class AmpClientState extends ClientState
         });
 
         ($request->hasHeader('content-length') ? new Success((int) $request->getHeader('content-length')) : $request->getBody()->getBodyLength())
-            ->onResolve(static function ($e, $bodySize) use (&$info) {
+            ->onResolve(function ($e, $bodySize) use (&$info) {
                 if (null !== $bodySize && 0 <= $bodySize) {
                     $info['upload_content_length'] = ((1 + $info['upload_content_length']) ?? 1) - 1 + $bodySize;
                 }
@@ -107,7 +107,7 @@ final class AmpClientState extends ClientState
 
         [$client, $connector] = $this->getClient($options);
         $response = $client->request($request, $cancellation);
-        $response->onResolve(static function ($e) use ($connector, &$handle) {
+        $response->onResolve(function ($e) use ($connector, &$handle) {
             if (null === $e) {
                 $handle = $connector->handle;
             }

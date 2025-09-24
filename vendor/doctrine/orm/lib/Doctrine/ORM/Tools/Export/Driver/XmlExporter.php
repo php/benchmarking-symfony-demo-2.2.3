@@ -233,7 +233,7 @@ class XmlExporter extends AbstractExporter
             ClassMetadataInfo::MANY_TO_MANY,
         ];
 
-        uasort($metadata->associationMappings, static function ($m1, $m2) use (&$orderMap) {
+        uasort($metadata->associationMappings, function ($m1, $m2) use (&$orderMap) {
             $a1 = array_search($m1['type'], $orderMap, true);
             $a2 = array_search($m2['type'], $orderMap, true);
 

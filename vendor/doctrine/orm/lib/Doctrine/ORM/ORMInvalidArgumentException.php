@@ -88,7 +88,7 @@ class ORMInvalidArgumentException extends InvalidArgumentException
     public static function newEntitiesFoundThroughRelationships($newEntitiesWithAssociations)
     {
         $errorMessages = array_map(
-            static function (array $newEntityWithAssociation): string {
+            function (array $newEntityWithAssociation): string {
                 [$associationMapping, $entity] = $newEntityWithAssociation;
 
                 return self::newEntityFoundThroughRelationshipMessage($associationMapping, $entity);

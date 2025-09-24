@@ -42,7 +42,7 @@ class DumpListener implements EventSubscriberInterface
         $dumper = $this->dumper;
         $connection = $this->connection;
 
-        VarDumper::setHandler(static function ($var) use ($cloner, $dumper, $connection) {
+        VarDumper::setHandler(function ($var) use ($cloner, $dumper, $connection) {
             $data = $cloner->cloneVar($var);
 
             if (!$connection || !$connection->write($data)) {

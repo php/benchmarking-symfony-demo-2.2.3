@@ -47,7 +47,7 @@ class AsTwigComponent
     {
         $methods = iterator_to_array(self::attributeMethodsFor(PreMount::class, $component));
 
-        usort($methods, static function (\ReflectionMethod $a, \ReflectionMethod $b) {
+        usort($methods, function (\ReflectionMethod $a, \ReflectionMethod $b) {
             return $a->getAttributes(PreMount::class)[0]->newInstance()->priority <=> $b->getAttributes(PreMount::class)[0]->newInstance()->priority;
         });
 
@@ -63,7 +63,7 @@ class AsTwigComponent
     {
         $methods = iterator_to_array(self::attributeMethodsFor(PostMount::class, $component));
 
-        usort($methods, static function (\ReflectionMethod $a, \ReflectionMethod $b) {
+        usort($methods, function (\ReflectionMethod $a, \ReflectionMethod $b) {
             return $a->getAttributes(PostMount::class)[0]->newInstance()->priority <=> $b->getAttributes(PostMount::class)[0]->newInstance()->priority;
         });
 

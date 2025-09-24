@@ -107,8 +107,8 @@ class DateTimeType extends AbstractType
             ]));
 
             if ($emptyData instanceof \Closure) {
-                $lazyEmptyData = static function ($option) use ($emptyData) {
-                    return static function (FormInterface $form) use ($emptyData, $option) {
+                $lazyEmptyData = function ($option) use ($emptyData) {
+                    return function (FormInterface $form) use ($emptyData, $option) {
                         $emptyData = $emptyData($form->getParent());
 
                         return $emptyData[$option] ?? '';

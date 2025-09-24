@@ -50,7 +50,7 @@ class PhpArrayAdapter implements AdapterInterface, CacheInterface, PruneableInte
         $this->file = $file;
         $this->pool = $fallbackPool;
         self::$createCacheItem ??= \Closure::bind(
-            static function ($key, $value, $isHit) {
+            function ($key, $value, $isHit) {
                 $item = new CacheItem();
                 $item->key = $key;
                 $item->value = $value;
@@ -307,7 +307,7 @@ EOF;
 
             if (!$isStaticValue) {
                 $value = str_replace("\n", "\n    ", $value);
-                $value = "static function () {\n    return {$value};\n}";
+                $value = "function () {\n    return {$value};\n}";
             }
             $hash = hash('md5', $value);
 

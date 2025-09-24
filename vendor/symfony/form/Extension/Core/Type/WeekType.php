@@ -137,7 +137,7 @@ class WeekType extends AbstractType
             'widget' => 'single_text',
             'input' => 'array',
             'placeholder' => $placeholderDefault,
-            'html5' => static function (Options $options) {
+            'html5' => function (Options $options) {
                 return 'single_text' === $options['widget'];
             },
             'error_bubbling' => false,

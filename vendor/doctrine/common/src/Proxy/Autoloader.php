@@ -74,7 +74,7 @@ class Autoloader
             throw InvalidArgumentException::invalidClassNotFoundCallback($notFoundCallback);
         }
 
-        $autoloader = static function ($className) use ($proxyDir, $proxyNamespace, $notFoundCallback) {
+        $autoloader = function ($className) use ($proxyDir, $proxyNamespace, $notFoundCallback) {
             if ($proxyNamespace === '') {
                 return;
             }

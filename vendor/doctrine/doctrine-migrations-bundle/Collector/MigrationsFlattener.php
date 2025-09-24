@@ -13,7 +13,7 @@ class MigrationsFlattener
 {
     public function flattenAvailableMigrations(AvailableMigrationsList $migrationsList): array
     {
-        return array_map(static function (AvailableMigration $migration) {
+        return array_map(function (AvailableMigration $migration) {
             return [
                 'version' => (string)$migration->getVersion(),
                 'is_new' => true,
@@ -28,7 +28,7 @@ class MigrationsFlattener
 
     public function flattenExecutedMigrations(ExecutedMigrationsList $migrationsList, AvailableMigrationsList $availableMigrations): array
     {
-        return array_map(static function (ExecutedMigration $migration) use ($availableMigrations) {
+        return array_map(function (ExecutedMigration $migration) use ($availableMigrations) {
 
             $availableMigration = $availableMigrations->hasMigration($migration->getVersion())
                 ? $availableMigrations->getMigration($migration->getVersion())->getMigration()

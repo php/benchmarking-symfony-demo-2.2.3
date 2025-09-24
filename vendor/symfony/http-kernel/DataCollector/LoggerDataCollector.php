@@ -110,7 +110,7 @@ class LoggerDataCollector extends DataCollector implements LateDataCollectorInte
         }
 
         // sort logs from oldest to newest
-        usort($logs, static function ($logA, $logB) {
+        usort($logs, function ($logA, $logB) {
             return $logA['timestamp'] <=> $logB['timestamp'];
         });
 

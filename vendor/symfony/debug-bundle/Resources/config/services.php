@@ -30,7 +30,7 @@ use Symfony\Component\VarDumper\Dumper\HtmlDumper;
 use Symfony\Component\VarDumper\Server\Connection;
 use Symfony\Component\VarDumper\Server\DumpServer;
 
-return static function (ContainerConfigurator $container) {
+return function (ContainerConfigurator $container) {
     $container->parameters()
         ->set('env(VAR_DUMPER_SERVER)', '127.0.0.1:9912')
     ;

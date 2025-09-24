@@ -16,7 +16,7 @@ use Symfony\Component\HttpKernel\Controller\TraceableArgumentResolver;
 use Symfony\Component\HttpKernel\Controller\TraceableControllerResolver;
 use Symfony\Component\HttpKernel\Debug\TraceableEventDispatcher;
 
-return static function (ContainerConfigurator $container) {
+return function (ContainerConfigurator $container) {
     $container->services()
         ->set('debug.event_dispatcher', TraceableEventDispatcher::class)
             ->decorate('event_dispatcher')

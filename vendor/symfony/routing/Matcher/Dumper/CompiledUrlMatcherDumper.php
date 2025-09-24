@@ -112,7 +112,7 @@ EOF;
             }
 
             $checkConditionCode = <<<EOF
-    static function (\$condition, \$context, \$request, \$params) { // \$checkCondition
+    function (\$condition, \$context, \$request, \$params) { // \$checkCondition
         switch (\$condition) {
 {$this->indent(implode("\n", $conditions), 3)}
         }
@@ -260,7 +260,7 @@ EOF;
             'hostVars' => [],
             'vars' => [],
         ];
-        $state->getVars = static function ($m) use ($state) {
+        $state->getVars = function ($m) use ($state) {
             if ('_route' === $m[1]) {
                 return '?:';
             }

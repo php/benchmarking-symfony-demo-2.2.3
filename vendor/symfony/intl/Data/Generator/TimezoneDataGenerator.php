@@ -178,7 +178,7 @@ class TimezoneDataGenerator extends AbstractDataGenerator
 
             return null;
         };
-        $accessor = static function (array $indices, array ...$fallbackIndices) use ($locale, $reader, $tempDir) {
+        $accessor = function (array $indices, array ...$fallbackIndices) use ($locale, $reader, $tempDir) {
             foreach (\func_get_args() as $indices) {
                 try {
                     return $reader->readEntry($tempDir, $locale, $indices);

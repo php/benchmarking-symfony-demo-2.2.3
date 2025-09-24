@@ -160,7 +160,7 @@ class EntityColumnRule implements Rule
 			return [];
 		}
 
-		$propertyTransformedType = TypeTraverser::map($propertyType, static function (Type $type, callable $traverse): Type {
+		$propertyTransformedType = TypeTraverser::map($propertyType, function (Type $type, callable $traverse): Type {
 			if ($type instanceof ArrayType) {
 				return new ArrayType(new MixedType(), new MixedType());
 			}

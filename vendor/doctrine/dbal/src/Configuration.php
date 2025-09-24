@@ -60,7 +60,7 @@ class Configuration
 
     public function __construct()
     {
-        $this->schemaAssetsFilter = static function (): bool {
+        $this->schemaAssetsFilter = function (): bool {
             return true;
         };
     }

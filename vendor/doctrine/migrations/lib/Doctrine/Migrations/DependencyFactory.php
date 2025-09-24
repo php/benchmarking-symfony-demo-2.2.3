@@ -112,7 +112,7 @@ class DependencyFactory
             return;
         }
 
-        $this->setDefinition(LoggerInterface::class, static function () use ($logger): LoggerInterface {
+        $this->setDefinition(LoggerInterface::class, function () use ($logger): LoggerInterface {
             return $logger;
         });
     }
@@ -183,14 +183,14 @@ class DependencyFactory
 
     public function getVersionComparator(): Comparator
     {
-        return $this->getDependency(Comparator::class, static function (): AlphabeticalComparator {
+        return $this->getDependency(Comparator::class, function (): AlphabeticalComparator {
             return new AlphabeticalComparator();
         });
     }
 
     public function getLogger(): LoggerInterface
     {
-        return $this->getDependency(LoggerInterface::class, static function (): LoggerInterface {
+        return $this->getDependency(LoggerInterface::class, function (): LoggerInterface {
             return new NullLogger();
         });
     }
@@ -207,7 +207,7 @@ class DependencyFactory
 
     public function getClassNameGenerator(): ClassNameGenerator
     {
-        return $this->getDependency(ClassNameGenerator::class, static function (): ClassNameGenerator {
+        return $this->getDependency(ClassNameGenerator::class, function (): ClassNameGenerator {
             return new ClassNameGenerator();
         });
     }
@@ -290,7 +290,7 @@ class DependencyFactory
 
     private function getFileBuilder(): FileBuilder
     {
-        return $this->getDependency(FileBuilder::class, static function (): FileBuilder {
+        return $this->getDependency(FileBuilder::class, function (): FileBuilder {
             return new ConcatenationFileBuilder();
         });
     }
@@ -464,7 +464,7 @@ class DependencyFactory
 
     public function getStopwatch(): Stopwatch
     {
-        return $this->getDependency(Stopwatch::class, static function (): Stopwatch {
+        return $this->getDependency(Stopwatch::class, function (): Stopwatch {
             return new Stopwatch(true);
         });
     }

@@ -52,7 +52,7 @@ class CheckboxType extends AbstractType
             'compound' => false,
             'false_values' => [null],
             'invalid_message' => 'The checkbox has an invalid value.',
-            'is_empty_callback' => static function ($modelData): bool {
+            'is_empty_callback' => function ($modelData): bool {
                 return false === $modelData;
             },
         ]);

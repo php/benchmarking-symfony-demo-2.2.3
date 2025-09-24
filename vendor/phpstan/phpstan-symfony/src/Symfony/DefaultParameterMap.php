@@ -39,7 +39,7 @@ final class DefaultParameterMap implements ParameterMap
 	{
 		$strings = TypeUtils::getConstantStrings($scope->getType($node));
 
-		return array_map(static function (Type $type) {
+		return array_map(function (Type $type) {
 			return $type->getValue();
 		}, $strings);
 	}

@@ -52,7 +52,7 @@ use Symfony\Component\Serializer\Normalizer\UnwrappingDenormalizer;
 use Symfony\Component\Serializer\Serializer;
 use Symfony\Component\Serializer\SerializerInterface;
 
-return static function (ContainerConfigurator $container) {
+return function (ContainerConfigurator $container) {
     $container->parameters()
         ->set('serializer.mapping.cache.file', '%kernel.cache_dir%/serialization.php')
     ;

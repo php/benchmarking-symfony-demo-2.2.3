@@ -28,18 +28,18 @@ final class EnumType extends AbstractType
             ->setRequired(['class'])
             ->setAllowedTypes('class', 'string')
             ->setAllowedValues('class', enum_exists(...))
-            ->setDefault('choices', static function (Options $options): array {
+            ->setDefault('choices', function (Options $options): array {
                 return $options['class']::cases();
             })
-            ->setDefault('choice_label', static function (\UnitEnum $choice): string {
+            ->setDefault('choice_label', function (\UnitEnum $choice): string {
                 return $choice->name;
             })
-            ->setDefault('choice_value', static function (Options $options): ?\Closure {
+            ->setDefault('choice_value', function (Options $options): ?\Closure {
                 if (!is_a($options['class'], \BackedEnum::class, true)) {
                     return null;
                 }
 
-                return static function (?\BackedEnum $choice): ?string {
+                return function (?\BackedEnum $choice): ?string {
                     if (null === $choice) {
                         return null;
                     }

@@ -640,7 +640,7 @@ class QueryBuilder
         $key = Parameter::normalizeName($key);
 
         $filteredParameters = $this->parameters->filter(
-            static function (Parameter $parameter) use ($key): bool {
+            function (Parameter $parameter) use ($key): bool {
                 $parameterName = $parameter->getName();
 
                 return $key === $parameterName;

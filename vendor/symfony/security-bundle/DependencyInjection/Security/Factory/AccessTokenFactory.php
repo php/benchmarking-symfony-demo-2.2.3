@@ -46,7 +46,7 @@ final class AccessTokenFactory extends AbstractFactory
                 ->fixXmlConfig('token_extractors')
                 ->beforeNormalization()
                     ->ifString()
-                    ->then(static function (string $v): array { return [$v]; })
+                    ->then(function (string $v): array { return [$v]; })
                 ->end()
                 ->cannotBeEmpty()
                 ->defaultValue([
@@ -97,7 +97,7 @@ final class AccessTokenFactory extends AbstractFactory
             'request_body' => 'security.access_token_extractor.request_body',
             'header' => 'security.access_token_extractor.header',
         ];
-        $extractors = array_map(static function (string $extractor) use ($aliases): string {
+        $extractors = array_map(function (string $extractor) use ($aliases): string {
             return $aliases[$extractor] ?? $extractor;
         }, $extractors);
 

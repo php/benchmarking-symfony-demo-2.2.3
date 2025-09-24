@@ -701,7 +701,7 @@ abstract class AbstractHydrator
     final protected function buildEnum($value, string $enumType)
     {
         if (is_array($value)) {
-            return array_map(static function ($value) use ($enumType): BackedEnum {
+            return array_map(function ($value) use ($enumType): BackedEnum {
                 return $enumType::from($value);
             }, $value);
         }

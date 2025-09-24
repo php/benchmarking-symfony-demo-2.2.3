@@ -152,7 +152,7 @@ class MonologExtension extends Extension
         }
 
         if (80000 <= \PHP_VERSION_ID && method_exists($container, 'registerAttributeForAutoconfiguration')) {
-            $container->registerAttributeForAutoconfiguration(AsMonologProcessor::class, static function (ChildDefinition $definition, AsMonologProcessor $attribute, \Reflector $reflector): void {
+            $container->registerAttributeForAutoconfiguration(AsMonologProcessor::class, function (ChildDefinition $definition, AsMonologProcessor $attribute, \Reflector $reflector): void {
                 $tagAttributes = get_object_vars($attribute);
                 if ($reflector instanceof \ReflectionMethod) {
                     if (isset($tagAttributes['method'])) {

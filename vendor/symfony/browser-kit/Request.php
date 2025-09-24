@@ -38,7 +38,7 @@ class Request
         $this->uri = $uri;
         $this->method = $method;
 
-        array_walk_recursive($parameters, static function (&$value) {
+        array_walk_recursive($parameters, function (&$value) {
             $value = (string) $value;
         });
 

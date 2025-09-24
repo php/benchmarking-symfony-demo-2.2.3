@@ -15,7 +15,7 @@ use Symfony\Component\Lock\LockFactory;
 use Symfony\Component\Lock\Store\CombinedStore;
 use Symfony\Component\Lock\Strategy\ConsensusStrategy;
 
-return static function (ContainerConfigurator $container) {
+return function (ContainerConfigurator $container) {
     $container->services()
         ->set('lock.store.combined.abstract', CombinedStore::class)->abstract()
             ->args([abstract_arg('List of stores'), service('lock.strategy.majority')])

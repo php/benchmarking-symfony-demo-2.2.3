@@ -29,7 +29,7 @@ final class Driver extends AbstractPostgreSQLDriver
         array $params
     ): Connection {
         set_error_handler(
-            static function (int $severity, string $message) {
+            function (int $severity, string $message) {
                 throw new ErrorException($message, 0, $severity, ...array_slice(func_get_args(), 2, 2));
             },
         );

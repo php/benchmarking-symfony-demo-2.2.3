@@ -32,12 +32,12 @@ final class ConfigurationArray implements ConfigurationLoader
     public function getConfiguration(): Configuration
     {
         $configMap = [
-            'migrations_paths' => static function ($paths, Configuration $configuration): void {
+            'migrations_paths' => function ($paths, Configuration $configuration): void {
                 foreach ($paths as $namespace => $path) {
                     $configuration->addMigrationsDirectory($namespace, $path);
                 }
             },
-            'migrations' => static function ($migrations, Configuration $configuration): void {
+            'migrations' => function ($migrations, Configuration $configuration): void {
                 foreach ($migrations as $className) {
                     $configuration->addMigrationClass($className);
                 }
@@ -49,7 +49,7 @@ final class ConfigurationArray implements ConfigurationLoader
             'table_storage' => [
                 'table_name' => 'setTableName',
                 'version_column_name' => 'setVersionColumnName',
-                'version_column_length' => static function ($value, TableMetadataStorageConfiguration $configuration): void {
+                'version_column_length' => function ($value, TableMetadataStorageConfiguration $configuration): void {
                     $configuration->setVersionColumnLength((int) $value);
                 },
                 'executed_at_column_name' => 'setExecutedAtColumnName',
@@ -58,13 +58,13 @@ final class ConfigurationArray implements ConfigurationLoader
 
             'organize_migrations' => 'setMigrationOrganization',
             'custom_template' => 'setCustomTemplate',
-            'all_or_nothing' => static function ($value, Configuration $configuration): void {
+            'all_or_nothing' => function ($value, Configuration $configuration): void {
                 $configuration->setAllOrNothing(is_bool($value) ? $value : BooleanStringFormatter::toBoolean($value, false));
             },
-            'transactional' => static function ($value, Configuration $configuration): void {
+            'transactional' => function ($value, Configuration $configuration): void {
                 $configuration->setTransactional(is_bool($value) ? $value : BooleanStringFormatter::toBoolean($value, true));
             },
-            'check_database_platform' =>  static function ($value, Configuration $configuration): void {
+            'check_database_platform' =>  function ($value, Configuration $configuration): void {
                 $configuration->setCheckDatabasePlatform(is_bool($value) ? $value : BooleanStringFormatter::toBoolean($value, false));
             },
         ];

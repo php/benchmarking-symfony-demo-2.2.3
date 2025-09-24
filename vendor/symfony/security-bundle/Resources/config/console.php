@@ -13,7 +13,7 @@ namespace Symfony\Component\DependencyInjection\Loader\Configurator;
 
 use Symfony\Component\PasswordHasher\Command\UserPasswordHashCommand;
 
-return static function (ContainerConfigurator $container) {
+return function (ContainerConfigurator $container) {
     $container->services()
         ->set('security.command.user_password_hash', UserPasswordHashCommand::class)
             ->args([

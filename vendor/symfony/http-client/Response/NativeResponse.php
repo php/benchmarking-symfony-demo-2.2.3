@@ -71,16 +71,16 @@ final class NativeResponse implements ResponseInterface, StreamableInterface
         $info['max_duration'] = $options['max_duration'];
         ++$multi->responseCount;
 
-        $this->initializer = static function (self $response) {
+        $this->initializer = function (self $response) {
             return null === $response->remaining;
         };
 
         $pauseExpiry = &$this->pauseExpiry;
-        $info['pause_handler'] = static function (float $duration) use (&$pauseExpiry) {
+        $info['pause_handler'] = function (float $duration) use (&$pauseExpiry) {
             $pauseExpiry = 0 < $duration ? microtime(true) + $duration : 0;
         };
 
-        $this->canary = new Canary(static function () use ($multi, $id) {
+        $this->canary = new Canary(function () use ($multi, $id) {
             if (null !== ($host = $multi->openHandles[$id][6] ?? null) && 0 >= --$multi->hosts[$host]) {
                 unset($multi->hosts[$host]);
             }

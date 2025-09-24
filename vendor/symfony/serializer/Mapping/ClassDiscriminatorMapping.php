@@ -24,7 +24,7 @@ class ClassDiscriminatorMapping
         $this->typeProperty = $typeProperty;
         $this->typesMapping = $typesMapping;
 
-        uasort($this->typesMapping, static function (string $a, string $b): int {
+        uasort($this->typesMapping, function (string $a, string $b): int {
             if (is_a($a, $b, true)) {
                 return -1;
             }

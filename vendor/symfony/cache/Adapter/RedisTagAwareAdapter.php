@@ -92,7 +92,7 @@ class RedisTagAwareAdapter extends AbstractTagAwareAdapter
         }
 
         // While pipeline isn't supported on RedisCluster, other setups will at least benefit from doing this in one op
-        $results = $this->pipeline(static function () use ($serialized, $lifetime, $addTagData, $delTagData, $failed) {
+        $results = $this->pipeline(function () use ($serialized, $lifetime, $addTagData, $delTagData, $failed) {
             // Store cache items, force a ttl if none is set, as there is no MSETEX we need to set each one
             foreach ($serialized as $id => $value) {
                 yield 'setEx' => [
@@ -170,7 +170,7 @@ EOLUA;
 
     protected function doDeleteTagRelations(array $tagData): bool
     {
-        $results = $this->pipeline(static function () use ($tagData) {
+        $results = $this->pipeline(function () use ($tagData) {
             foreach ($tagData as $tagId => $idList) {
                 array_unshift($idList, $tagId);
                 yield 'sRem' => $idList;

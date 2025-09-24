@@ -105,7 +105,7 @@ final class Query
      */
     public static function hasChild(?callable $condition = null): callable
     {
-        return static function (Node $node) use ($condition): bool {
+        return function (Node $node) use ($condition): bool {
             foreach ($node->children() as $child) {
                 if ($condition === null || $condition($child)) {
                     return true;
@@ -123,7 +123,7 @@ final class Query
      */
     public static function hasParent(?callable $condition = null): callable
     {
-        return static function (Node $node) use ($condition): bool {
+        return function (Node $node) use ($condition): bool {
             $parent = $node->parent();
             if ($parent === null) {
                 return false;

@@ -54,7 +54,7 @@ class ReflectionEnumProperty extends ReflectionProperty
         }
 
         if (is_array($enum)) {
-            return array_map(static function (BackedEnum $item): mixed {
+            return array_map(function (BackedEnum $item): mixed {
                 return $item->value;
             }, $enum);
         }

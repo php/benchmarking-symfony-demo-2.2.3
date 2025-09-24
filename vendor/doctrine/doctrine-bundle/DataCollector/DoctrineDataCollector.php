@@ -267,7 +267,7 @@ class DoctrineDataCollector extends BaseCollector
                 $totalExecutionMS += $query['executionMS'];
             }
 
-            usort($connectionGroupedQueries, static function ($a, $b) {
+            usort($connectionGroupedQueries, function ($a, $b) {
                 if ($a['executionMS'] === $b['executionMS']) {
                     return 0;
                 }

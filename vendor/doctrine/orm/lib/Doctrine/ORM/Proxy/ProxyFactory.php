@@ -150,7 +150,7 @@ EOPHP;
 
         if ($this->em->getConfiguration()->isLazyGhostObjectEnabled()) {
             $initializer = $this->createLazyInitializer($classMetadata, $entityPersister);
-            $cloner      = static function (): void {
+            $cloner      = function (): void {
             };
         } else {
             $initializer = $this->createInitializer($classMetadata, $entityPersister);

@@ -67,7 +67,7 @@ class ChainAdapter implements AdapterInterface, CacheInterface, PruneableInterfa
         $this->defaultLifetime = $defaultLifetime;
 
         self::$syncItem ??= \Closure::bind(
-            static function ($sourceItem, $item, $defaultLifetime, $sourceMetadata = null) {
+            function ($sourceItem, $item, $defaultLifetime, $sourceMetadata = null) {
                 $sourceItem->isTaggable = false;
                 $sourceMetadata ??= $sourceItem->metadata;
 
@@ -91,7 +91,7 @@ class ChainAdapter implements AdapterInterface, CacheInterface, PruneableInterfa
     public function get(string $key, callable $callback, float $beta = null, array &$metadata = null): mixed
     {
         $doSave = true;
-        $callback = static function (CacheItem $item, bool &$save) use ($callback, &$doSave) {
+        $callback = function (CacheItem $item, bool &$save) use ($callback, &$doSave) {
             $value = $callback($item, $save);
             $doSave = $save;
 

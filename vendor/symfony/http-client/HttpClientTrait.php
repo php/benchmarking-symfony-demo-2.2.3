@@ -54,7 +54,7 @@ trait HttpClientTrait
         $buffer = $options['buffer'] ?? true;
 
         if ($buffer instanceof \Closure) {
-            $options['buffer'] = static function (array $headers) use ($buffer) {
+            $options['buffer'] = function (array $headers) use ($buffer) {
                 if (!\is_bool($buffer = $buffer($headers))) {
                     if (!\is_array($bufferInfo = @stream_get_meta_data($buffer))) {
                         throw new \LogicException(sprintf('The closure passed as option "buffer" must return bool or stream resource, got "%s".', get_debug_type($buffer)));
@@ -312,7 +312,7 @@ trait HttpClientTrait
     private static function normalizeBody($body)
     {
         if (\is_array($body)) {
-            array_walk_recursive($body, $caster = static function (&$v) use (&$caster) {
+            array_walk_recursive($body, $caster = function (&$v) use (&$caster) {
                 if (\is_object($v)) {
                     if ($vars = get_object_vars($v)) {
                         array_walk_recursive($vars, $caster);
@@ -330,8 +330,8 @@ trait HttpClientTrait
             return $body;
         }
 
-        $generatorToCallable = static function (\Generator $body): \Closure {
-            return static function () use ($body) {
+        $generatorToCallable = function (\Generator $body): \Closure {
+            return function () use ($body) {
                 while ($body->valid()) {
                     $chunk = $body->current();
                     $body->next();
@@ -350,7 +350,7 @@ trait HttpClientTrait
         }
 
         if ($body instanceof \Traversable) {
-            return $generatorToCallable((static function ($body) { yield from $body; })($body));
+            return $generatorToCallable((function ($body) { yield from $body; })($body));
         }
 
         if ($body instanceof \Closure) {

@@ -196,7 +196,7 @@ final class Converter
         }
 
         if ($case !== null) {
-            $functions[] = static function (array $row) use ($case): array {
+            $functions[] = function (array $row) use ($case): array {
                 return array_change_key_case($row, $case);
             };
         }
@@ -224,7 +224,7 @@ final class Converter
                 *
                 * @template T
                 */
-            static function ($value) use ($function) {
+            function ($value) use ($function) {
                 if ($value === false) {
                     return false;
                 }
@@ -256,7 +256,7 @@ final class Converter
      */
     private function createMapper(callable $function): callable
     {
-        return static function (array $array) use ($function): array {
+        return function (array $array) use ($function): array {
             return array_map($function, $array);
         };
     }
@@ -272,7 +272,7 @@ final class Converter
      */
     private function compose(callable ...$functions): ?callable
     {
-        return array_reduce($functions, static function (?callable $carry, callable $item): callable {
+        return array_reduce($functions, function (?callable $carry, callable $item): callable {
             if ($carry === null) {
                 return $item;
             }
@@ -284,7 +284,7 @@ final class Converter
                     *
                     * @template T
                     */
-                static function ($value) use ($carry, $item) {
+                function ($value) use ($carry, $item) {
                     return $item($carry($value));
                 };
         });

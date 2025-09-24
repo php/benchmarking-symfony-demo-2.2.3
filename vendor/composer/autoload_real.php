@@ -34,7 +34,7 @@ class ComposerAutoloaderInitba2345f07308d6663800407d8483789a
         $loader->register(true);
 
         $filesToLoad = \Composer\Autoload\ComposerStaticInitba2345f07308d6663800407d8483789a::$files;
-        $requireFile = \Closure::bind(static function ($fileIdentifier, $file) {
+        $requireFile = \Closure::bind(function ($fileIdentifier, $file) {
             if (empty($GLOBALS['__composer_autoload_files'][$fileIdentifier])) {
                 $GLOBALS['__composer_autoload_files'][$fileIdentifier] = true;
 

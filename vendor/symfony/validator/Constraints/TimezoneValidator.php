@@ -111,7 +111,7 @@ class TimezoneValidator extends ConstraintValidator
                 continue;
             }
 
-            $filtered[] = array_filter($timezones, static function ($id) use ($const) {
+            $filtered[] = array_filter($timezones, function ($id) use ($const) {
                 return 0 === stripos($id, $const.'/');
             });
         }

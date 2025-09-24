@@ -13,7 +13,7 @@ namespace Symfony\Component\DependencyInjection\Loader\Configurator;
 
 use Symfony\Component\Semaphore\SemaphoreFactory;
 
-return static function (ContainerConfigurator $container) {
+return function (ContainerConfigurator $container) {
     $container->services()
         ->set('semaphore.factory.abstract', SemaphoreFactory::class)->abstract()
             ->args([abstract_arg('Store')])

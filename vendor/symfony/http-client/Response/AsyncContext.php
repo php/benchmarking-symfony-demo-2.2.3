@@ -159,7 +159,7 @@ final class AsyncContext
         $this->info['previous_info'][] = $info = $this->response->getInfo();
         if (null !== $onProgress = $options['on_progress'] ?? null) {
             $thisInfo = &$this->info;
-            $options['on_progress'] = static function (int $dlNow, int $dlSize, array $info) use (&$thisInfo, $onProgress) {
+            $options['on_progress'] = function (int $dlNow, int $dlSize, array $info) use (&$thisInfo, $onProgress) {
                 $onProgress($dlNow, $dlSize, $thisInfo + $info);
             };
         }
@@ -189,7 +189,7 @@ final class AsyncContext
      */
     public function passthru(callable $passthru = null): void
     {
-        $this->passthru = $passthru ?? static function ($chunk, $context) {
+        $this->passthru = $passthru ?? function ($chunk, $context) {
             $context->passthru = null;
 
             yield $chunk;

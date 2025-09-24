@@ -879,7 +879,7 @@ final class Uri implements UriInterface
      */
     private function formatFilePath(string $path): string
     {
-        $replace = static function (array $matches): string {
+        $replace = function (array $matches): string {
             return $matches['delim'].$matches['volume'].':'.$matches['rest'];
         };
 

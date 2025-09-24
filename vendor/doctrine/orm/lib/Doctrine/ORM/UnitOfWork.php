@@ -2274,7 +2274,7 @@ class UnitOfWork implements PropertyChangedListener
 
         $associationMappings = array_filter(
             $class->associationMappings,
-            static function ($assoc) {
+            function ($assoc) {
                 return $assoc['isCascadeRefresh'];
             }
         );
@@ -2318,7 +2318,7 @@ class UnitOfWork implements PropertyChangedListener
 
         $associationMappings = array_filter(
             $class->associationMappings,
-            static function ($assoc) {
+            function ($assoc) {
                 return $assoc['isCascadeDetach'];
             }
         );
@@ -2363,7 +2363,7 @@ class UnitOfWork implements PropertyChangedListener
 
         $associationMappings = array_filter(
             $class->associationMappings,
-            static function ($assoc) {
+            function ($assoc) {
                 return $assoc['isCascadeMerge'];
             }
         );
@@ -2407,7 +2407,7 @@ class UnitOfWork implements PropertyChangedListener
 
         $associationMappings = array_filter(
             $class->associationMappings,
-            static function ($assoc) {
+            function ($assoc) {
                 return $assoc['isCascadePersist'];
             }
         );
@@ -2467,7 +2467,7 @@ class UnitOfWork implements PropertyChangedListener
 
         $associationMappings = array_filter(
             $class->associationMappings,
-            static function ($assoc) {
+            function ($assoc) {
                 return $assoc['isCascadeRemove'];
             }
         );
@@ -3470,7 +3470,7 @@ class UnitOfWork implements PropertyChangedListener
      */
     private function afterTransactionComplete(): void
     {
-        $this->performCallbackOnCachedPersister(static function (CachedPersister $persister) {
+        $this->performCallbackOnCachedPersister(function (CachedPersister $persister) {
             $persister->afterTransactionComplete();
         });
     }
@@ -3480,7 +3480,7 @@ class UnitOfWork implements PropertyChangedListener
      */
     private function afterTransactionRolledBack(): void
     {
-        $this->performCallbackOnCachedPersister(static function (CachedPersister $persister) {
+        $this->performCallbackOnCachedPersister(function (CachedPersister $persister) {
             $persister->afterTransactionRolledBack();
         });
     }

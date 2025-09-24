@@ -14,7 +14,7 @@ use function fwrite;
 use const PHP_EOL;
 use const STDERR;
 
-(static function (): void {
+(function (): void {
     $autoloadFiles = [
         __DIR__ . '/../vendor/autoload.php',
         __DIR__ . '/../../../autoload.php',

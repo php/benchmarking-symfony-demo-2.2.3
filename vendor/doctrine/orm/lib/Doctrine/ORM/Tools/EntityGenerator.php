@@ -780,7 +780,7 @@ public function __construct(<params>)
 
         $maxParamTypeLength = max(array_map('strlen', $paramTypes));
         $paramTags          = array_map(
-            static function ($type, $variable) use ($maxParamTypeLength) {
+            function ($type, $variable) use ($maxParamTypeLength) {
                 return '@param ' . $type . str_repeat(' ', $maxParamTypeLength - strlen($type) + 1) . $variable;
             },
             $paramTypes,

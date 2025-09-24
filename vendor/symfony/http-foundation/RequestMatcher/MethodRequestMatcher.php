@@ -32,7 +32,7 @@ class MethodRequestMatcher implements RequestMatcherInterface
      */
     public function __construct(array|string $methods)
     {
-        $this->methods = array_reduce(array_map('strtoupper', (array) $methods), static function (array $methods, string $method) {
+        $this->methods = array_reduce(array_map('strtoupper', (array) $methods), function (array $methods, string $method) {
             return array_merge($methods, preg_split('/\s*,\s*/', $method));
         }, []);
     }

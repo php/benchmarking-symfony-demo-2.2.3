@@ -30,7 +30,7 @@ final class IdGeneratorPass implements CompilerPassInterface
             return;
         }
 
-        $generatorRefs = array_map(static function ($id) {
+        $generatorRefs = array_map(function ($id) {
             return new Reference($id);
         }, $generatorIds);
 

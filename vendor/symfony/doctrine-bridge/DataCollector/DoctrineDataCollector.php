@@ -137,7 +137,7 @@ class DoctrineDataCollector extends DataCollector
     protected function getCasters(): array
     {
         return parent::getCasters() + [
-            ObjectParameter::class => static function (ObjectParameter $o, array $a, Stub $s): array {
+            ObjectParameter::class => function (ObjectParameter $o, array $a, Stub $s): array {
                 $s->class = $o->getClass();
                 $s->value = $o->getObject();
 

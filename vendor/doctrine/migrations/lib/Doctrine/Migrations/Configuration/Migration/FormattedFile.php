@@ -23,19 +23,19 @@ final class FormattedFile extends ConfigurationFile
     private function setDefaultLoaders(): void
     {
         $this->loaders = [
-            'json' => static function ($file): ConfigurationLoader {
+            'json' => function ($file): ConfigurationLoader {
                 return new JsonFile($file);
             },
-            'php' => static function ($file): ConfigurationLoader {
+            'php' => function ($file): ConfigurationLoader {
                 return new PhpFile($file);
             },
-            'xml' => static function ($file): ConfigurationLoader {
+            'xml' => function ($file): ConfigurationLoader {
                 return new XmlFile($file);
             },
-            'yaml' => static function ($file): ConfigurationLoader {
+            'yaml' => function ($file): ConfigurationLoader {
                 return new YamlFile($file);
             },
-            'yml' => static function ($file): ConfigurationLoader {
+            'yml' => function ($file): ConfigurationLoader {
                 return new YamlFile($file);
             },
         ];

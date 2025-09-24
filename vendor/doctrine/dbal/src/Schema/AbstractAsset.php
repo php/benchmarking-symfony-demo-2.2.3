@@ -214,7 +214,7 @@ abstract class AbstractAsset
      */
     protected function _generateIdentifierName($columnNames, $prefix = '', $maxSize = 30)
     {
-        $hash = implode('', array_map(static function ($column): string {
+        $hash = implode('', array_map(function ($column): string {
             return dechex(crc32($column));
         }, $columnNames));
 

@@ -24,7 +24,7 @@ Debug::enable();
 // If you want a custom generic template when debug is not enabled
 // HtmlErrorRenderer::setTemplate('/path/to/custom/error.html.php');
 
-$data = ErrorHandler::call(static function () use ($filename, $datetimeFormat) {
+$data = ErrorHandler::call(function () use ($filename, $datetimeFormat) {
     // if any code executed inside this anonymous function fails, a PHP exception
     // will be thrown, even if the code uses the '@' PHP silence operator
     $data = json_decode(file_get_contents($filename), true);

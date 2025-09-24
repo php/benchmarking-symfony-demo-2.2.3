@@ -1956,7 +1956,7 @@ class BasicEntityPersister implements EntityPersister
         }
 
         if (is_array($value)) {
-            return array_map(static function ($type) {
+            return array_map(function ($type) {
                 $type = Type::getType($type);
 
                 return $type->getBindingType() + Connection::ARRAY_PARAM_OFFSET;
@@ -2145,7 +2145,7 @@ class BasicEntityPersister implements EntityPersister
         $entityManager = $this->em;
 
         return array_map(
-            static function ($fieldName) use ($class, $entityManager): string {
+            function ($fieldName) use ($class, $entityManager): string {
                 $types = PersisterHelper::getTypeOfField($fieldName, $class, $entityManager);
                 assert(isset($types[0]));
 

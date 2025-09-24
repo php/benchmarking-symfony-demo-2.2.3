@@ -96,8 +96,8 @@ class TimeType extends AbstractType
             $emptyData = $builder->getEmptyData() ?: [];
 
             if ($emptyData instanceof \Closure) {
-                $lazyEmptyData = static function ($option) use ($emptyData) {
-                    return static function (FormInterface $form) use ($emptyData, $option) {
+                $lazyEmptyData = function ($option) use ($emptyData) {
+                    return function (FormInterface $form) use ($emptyData, $option) {
                         $emptyData = $emptyData($form->getParent());
 
                         return $emptyData[$option] ?? '';
@@ -277,7 +277,7 @@ class TimeType extends AbstractType
             ];
         };
 
-        $modelTimezone = static function (Options $options, $value): ?string {
+        $modelTimezone = function (Options $options, $value): ?string {
             if (null !== $value) {
                 return $value;
             }
@@ -289,7 +289,7 @@ class TimeType extends AbstractType
             return null;
         };
 
-        $viewTimezone = static function (Options $options, $value): ?string {
+        $viewTimezone = function (Options $options, $value): ?string {
             if (null !== $value) {
                 return $value;
             }

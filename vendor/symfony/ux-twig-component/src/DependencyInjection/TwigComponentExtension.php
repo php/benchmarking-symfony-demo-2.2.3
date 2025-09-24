@@ -44,7 +44,7 @@ final class TwigComponentExtension extends Extension
 
         $container->registerAttributeForAutoconfiguration(
             AsTwigComponent::class,
-            static function (ChildDefinition $definition, AsTwigComponent $attribute) {
+            function (ChildDefinition $definition, AsTwigComponent $attribute) {
                 $definition->addTag('twig.component', array_filter($attribute->serviceConfig()));
             }
         );

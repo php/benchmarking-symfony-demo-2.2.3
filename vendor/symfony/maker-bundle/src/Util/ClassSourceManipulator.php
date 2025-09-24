@@ -839,7 +839,7 @@ final class ClassSourceManipulator
         $options = $this->sortOptionsByClassConstructorParameters($options, $attributeClass);
 
         $context = $this;
-        $nodeArguments = array_map(static function (string $option, mixed $value) use ($context) {
+        $nodeArguments = array_map(function (string $option, mixed $value) use ($context) {
             if (null === $value) {
                 return new Node\NullableType($option);
             }
@@ -1306,7 +1306,7 @@ final class ClassSourceManipulator
                 break;
             case 'array':
                 $context = $this;
-                $arrayItems = array_map(static function ($key, $value) use ($context) {
+                $arrayItems = array_map(function ($key, $value) use ($context) {
                     return new Node\Expr\ArrayItem(
                         $context->buildNodeExprByValue($value),
                         !\is_int($key) ? $context->buildNodeExprByValue($key) : null
@@ -1345,7 +1345,7 @@ final class ClassSourceManipulator
             $classString = sprintf('Doctrine\\ORM\\Mapping\\%s', substr($classString, 4));
         }
 
-        $constructorParameterNames = array_map(static function (\ReflectionParameter $reflectionParameter) {
+        $constructorParameterNames = array_map(function (\ReflectionParameter $reflectionParameter) {
             return $reflectionParameter->getName();
         }, (new \ReflectionClass($classString))->getConstructor()->getParameters());
 

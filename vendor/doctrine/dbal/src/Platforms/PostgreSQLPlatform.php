@@ -927,7 +927,7 @@ SQL
         return $this->doConvertBooleans(
             $item,
             /** @param mixed $value */
-            static function ($value) {
+            function ($value) {
                 if ($value === null) {
                     return 'NULL';
                 }
@@ -949,7 +949,7 @@ SQL
         return $this->doConvertBooleans(
             $item,
             /** @param mixed $value */
-            static function ($value): ?int {
+            function ($value): ?int {
                 return $value === null ? null : (int) $value;
             },
         );

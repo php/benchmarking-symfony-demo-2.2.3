@@ -94,7 +94,7 @@ EOT
         }
 
         $io->section('Scanned Files (in descending priority)');
-        $io->listing(array_map(static function (string $envFile) use ($availableFiles) {
+        $io->listing(array_map(function (string $envFile) use ($availableFiles) {
             return \in_array($envFile, $availableFiles, true)
                 ? sprintf('<fg=green>✓</> %s', $envFile)
                 : sprintf('<fg=red>⨯</> %s', $envFile);

@@ -51,7 +51,7 @@ class MockHttpClient implements HttpClientInterface, ResetInterface
         }
 
         if (!$responseFactory instanceof \Iterator && null !== $responseFactory && !\is_callable($responseFactory)) {
-            $responseFactory = (static function () use ($responseFactory) {
+            $responseFactory = (function () use ($responseFactory) {
                 yield from $responseFactory;
             })();
         }

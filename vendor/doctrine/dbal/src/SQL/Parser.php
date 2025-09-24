@@ -81,16 +81,16 @@ final class Parser
     {
         /** @var array<string,callable> $patterns */
         $patterns = [
-            self::NAMED_PARAMETER => static function (string $sql) use ($visitor): void {
+            self::NAMED_PARAMETER => function (string $sql) use ($visitor): void {
                 $visitor->acceptNamedParameter($sql);
             },
-            self::POSITIONAL_PARAMETER => static function (string $sql) use ($visitor): void {
+            self::POSITIONAL_PARAMETER => function (string $sql) use ($visitor): void {
                 $visitor->acceptPositionalParameter($sql);
             },
-            $this->sqlPattern => static function (string $sql) use ($visitor): void {
+            $this->sqlPattern => function (string $sql) use ($visitor): void {
                 $visitor->acceptOther($sql);
             },
-            self::SPECIAL => static function (string $sql) use ($visitor): void {
+            self::SPECIAL => function (string $sql) use ($visitor): void {
                 $visitor->acceptOther($sql);
             },
         ];

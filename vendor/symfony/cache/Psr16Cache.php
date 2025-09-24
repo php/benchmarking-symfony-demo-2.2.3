@@ -41,7 +41,7 @@ class Psr16Cache implements CacheInterface, PruneableInterface, ResettableInterf
         }
         $cacheItemPrototype = &$this->cacheItemPrototype;
         $createCacheItem = \Closure::bind(
-            static function ($key, $value, $allowInt = false) use (&$cacheItemPrototype) {
+            function ($key, $value, $allowInt = false) use (&$cacheItemPrototype) {
                 $item = clone $cacheItemPrototype;
                 $item->poolHash = $item->innerItem = null;
                 if ($allowInt && \is_int($key)) {
@@ -67,7 +67,7 @@ class Psr16Cache implements CacheInterface, PruneableInterface, ResettableInterf
             return $createCacheItem($key, null, $allowInt)->set($value);
         };
         self::$packCacheItem ??= \Closure::bind(
-            static function (CacheItem $item) {
+            function (CacheItem $item) {
                 $item->newMetadata = $item->metadata;
 
                 return $item->pack();

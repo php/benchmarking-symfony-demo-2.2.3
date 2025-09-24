@@ -67,7 +67,7 @@ class LazyObjectRegistry
 
         $resetters = [];
         foreach ($classProperties as $scope => $properties) {
-            $resetters[] = \Closure::bind(static function ($instance, $skippedProperties, $onlyProperties = null) use ($properties) {
+            $resetters[] = \Closure::bind(function ($instance, $skippedProperties, $onlyProperties = null) use ($properties) {
                 foreach ($properties as $name => $key) {
                     if (!\array_key_exists($key, $skippedProperties) && (null === $onlyProperties || \array_key_exists($key, $onlyProperties))) {
                         unset($instance->$name);
@@ -76,7 +76,7 @@ class LazyObjectRegistry
             }, null, $scope);
         }
 
-        $resetters[] = static function ($instance, $skippedProperties, $onlyProperties = null) {
+        $resetters[] = function ($instance, $skippedProperties, $onlyProperties = null) {
             foreach ((array) $instance as $name => $value) {
                 if ("\0" !== ($name[0] ?? '') && !\array_key_exists($name, $skippedProperties) && (null === $onlyProperties || \array_key_exists($name, $onlyProperties))) {
                     unset($instance->$name);
@@ -89,7 +89,7 @@ class LazyObjectRegistry
 
     public static function getClassAccessors($class)
     {
-        return \Closure::bind(static function () {
+        return \Closure::bind(function () {
             return [
                 'get' => static function &($instance, $name, $readonly) {
                     if (!$readonly) {
@@ -99,13 +99,13 @@ class LazyObjectRegistry
 
                     return $value;
                 },
-                'set' => static function ($instance, $name, $value) {
+                'set' => function ($instance, $name, $value) {
                     $instance->$name = $value;
                 },
-                'isset' => static function ($instance, $name) {
+                'isset' => function ($instance, $name) {
                     return isset($instance->$name);
                 },
-                'unset' => static function ($instance, $name) {
+                'unset' => function ($instance, $name) {
                     unset($instance->$name);
                 },
             ];

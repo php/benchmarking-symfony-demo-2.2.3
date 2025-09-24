@@ -124,7 +124,7 @@ class SchemaDiff
     ) {
         $this->newTables = $newTables;
 
-        $this->changedTables = array_filter($changedTables, static function (TableDiff $diff): bool {
+        $this->changedTables = array_filter($changedTables, function (TableDiff $diff): bool {
             return ! $diff->isEmpty();
         });
 

@@ -28,7 +28,7 @@ class CoverageListener implements TestListener
 
     public function __construct(callable $sutFqcnResolver = null, bool $warningOnSutNotFound = false)
     {
-        $this->sutFqcnResolver = $sutFqcnResolver ?? static function (Test $test): ?string {
+        $this->sutFqcnResolver = $sutFqcnResolver ?? function (Test $test): ?string {
             $class = \get_class($test);
 
             $sutFqcn = str_replace('\\Tests\\', '\\', $class);

@@ -28,7 +28,7 @@ final class Validation
     {
         $validator = self::createIsValidCallable($constraintOrValidator, ...$constraints);
 
-        return static function ($value) use ($validator) {
+        return function ($value) use ($validator) {
             if (!$validator($value, $violations)) {
                 throw new ValidationFailedException($value, $violations);
             }
@@ -53,7 +53,7 @@ final class Validation
 
         $validator ??= self::createValidator();
 
-        return static function (mixed $value, ConstraintViolationListInterface &$violations = null) use ($constraints, $validator): bool {
+        return function (mixed $value, ConstraintViolationListInterface &$violations = null) use ($constraints, $validator): bool {
             $violations = $validator->validate($value, $constraints);
 
             return 0 === $violations->count();

@@ -428,7 +428,7 @@ class <proxyShortClassName> extends \<className> implements \<baseProxyInterface
         return implode(
             "\n",
             array_map(
-                static function ($className) {
+                function ($className) {
                     return 'use ' . $className . ';';
                 },
                 array_unique($enumClasses)
@@ -486,7 +486,7 @@ class <proxyShortClassName> extends \<className> implements \<baseProxyInterface
 
 EOT;
 
-        $toUnset = array_map(static function (string $name): string {
+        $toUnset = array_map(function (string $name): string {
             return '$this->' . $name;
         }, $this->getLazyLoadedPublicPropertiesNames($class));
 
@@ -1161,7 +1161,7 @@ EOT;
     private function getParameterNamesForInvoke(array $parameters)
     {
         return array_map(
-            static function (ReflectionParameter $parameter) {
+            function (ReflectionParameter $parameter) {
                 return '$' . $parameter->getName();
             },
             $parameters
@@ -1176,7 +1176,7 @@ EOT;
     private function getParameterNamesForParentCall(array $parameters)
     {
         return array_map(
-            static function (ReflectionParameter $parameter) {
+            function (ReflectionParameter $parameter) {
                 $name = '';
 
                 if ($parameter->isVariadic()) {

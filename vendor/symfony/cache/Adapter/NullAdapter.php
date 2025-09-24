@@ -25,7 +25,7 @@ class NullAdapter implements AdapterInterface, CacheInterface
     public function __construct()
     {
         self::$createCacheItem ??= \Closure::bind(
-            static function ($key) {
+            function ($key) {
                 $item = new CacheItem();
                 $item->key = $key;
                 $item->isHit = false;

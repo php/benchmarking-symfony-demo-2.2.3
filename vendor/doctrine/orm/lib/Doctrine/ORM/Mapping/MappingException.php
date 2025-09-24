@@ -530,7 +530,7 @@ class MappingException extends ORMException
             'The entries ' . implode(', ', $entries) . " in discriminator map of class '" . $className . "' is duplicated. " .
             'If the discriminator map is automatically generated you have to convert it to an explicit discriminator map now. ' .
             'The entries of the current map are: @DiscriminatorMap({' . implode(', ', array_map(
-                static function ($a, $b) {
+                function ($a, $b) {
                     return sprintf("'%s': '%s'", $a, $b);
                 },
                 array_keys($map),
@@ -856,7 +856,7 @@ class MappingException extends ORMException
      */
     public static function invalidCascadeOption(array $cascades, $className, $propertyName)
     {
-        $cascades = implode(', ', array_map(static function ($e) {
+        $cascades = implode(', ', array_map(function ($e) {
             return "'" . $e . "'";
         }, $cascades));
 
@@ -993,7 +993,7 @@ EXCEPTION
     /** @param LibXMLError[] $errors */
     public static function fromLibXmlErrors(array $errors): self
     {
-        $formatter = static function (LibXMLError $error): string {
+        $formatter = function (LibXMLError $error): string {
             return sprintf(
                 'libxml error: %s in %s at line %d',
                 $error->message,

@@ -270,7 +270,7 @@ class TableDiff
     {
         $this->addedIndexes = array_filter(
             $this->addedIndexes,
-            static function (Index $addedIndex) use ($index): bool {
+            function (Index $addedIndex) use ($index): bool {
                 return $addedIndex !== $index;
             },
         );
@@ -296,7 +296,7 @@ class TableDiff
     {
         $this->removedIndexes = array_filter(
             $this->removedIndexes,
-            static function (Index $removedIndex) use ($index): bool {
+            function (Index $removedIndex) use ($index): bool {
                 return $removedIndex !== $index;
             },
         );
@@ -335,7 +335,7 @@ class TableDiff
     {
         $this->removedForeignKeys = array_filter(
             $this->removedForeignKeys,
-            static function ($removedForeignKey) use ($foreignKey): bool {
+            function ($removedForeignKey) use ($foreignKey): bool {
                 return $removedForeignKey !== $foreignKey;
             },
         );

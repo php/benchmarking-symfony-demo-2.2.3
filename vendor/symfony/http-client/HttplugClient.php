@@ -130,9 +130,9 @@ final class HttplugClient implements HttplugInterface, HttpAsyncClient, RequestF
 
         $waitLoop = $this->waitLoop;
 
-        $promise = new GuzzlePromise(static function () use ($response, $waitLoop) {
+        $promise = new GuzzlePromise(function () use ($response, $waitLoop) {
             $waitLoop->wait($response);
-        }, static function () use ($response, $promisePool) {
+        }, function () use ($response, $promisePool) {
             $response->cancel();
             unset($promisePool[$response]);
         });

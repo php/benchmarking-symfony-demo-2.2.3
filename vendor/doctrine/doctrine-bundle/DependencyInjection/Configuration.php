@@ -73,10 +73,10 @@ class Configuration implements ConfigurationInterface
             ->children()
             ->arrayNode('dbal')
                 ->beforeNormalization()
-                    ->ifTrue(static function ($v) {
+                    ->ifTrue(function ($v) {
                         return is_array($v) && ! array_key_exists('connections', $v) && ! array_key_exists('connection', $v);
                     })
-                    ->then(static function ($v) {
+                    ->then(function ($v) {
                         // Key that should not be rewritten to the connection config
                         $excludedKeys = ['default_connection' => true, 'types' => true, 'type' => true];
                         $connection   = [];
@@ -105,7 +105,7 @@ class Configuration implements ConfigurationInterface
                         ->prototype('array')
                             ->beforeNormalization()
                                 ->ifString()
-                                ->then(static function ($v) {
+                                ->then(function ($v) {
                                     return ['class' => $v];
                                 })
                             ->end()
@@ -230,7 +230,7 @@ class Configuration implements ConfigurationInterface
     {
         $node
             ->validate()
-            ->always(static function (array $values) {
+            ->always(function (array $values) {
                 if (! isset($values['url'])) {
                     return $values;
                 }
@@ -339,10 +339,10 @@ class Configuration implements ConfigurationInterface
                 ->end()
             ->end()
             ->beforeNormalization()
-                ->ifTrue(static function ($v) {
+                ->ifTrue(function ($v) {
                     return ! isset($v['sessionMode']) && isset($v['session_mode']);
                 })
-                ->then(static function ($v) {
+                ->then(function ($v) {
                     $v['sessionMode'] = $v['session_mode'];
                     unset($v['session_mode']);
 
@@ -350,10 +350,10 @@ class Configuration implements ConfigurationInterface
                 })
             ->end()
             ->beforeNormalization()
-                ->ifTrue(static function ($v) {
+                ->ifTrue(function ($v) {
                     return ! isset($v['MultipleActiveResultSets']) && isset($v['multiple_active_result_sets']);
                 })
-                ->then(static function ($v) {
+                ->then(function ($v) {
                     $v['MultipleActiveResultSets'] = $v['multiple_active_result_sets'];
                     unset($v['multiple_active_result_sets']);
 
@@ -371,14 +371,14 @@ class Configuration implements ConfigurationInterface
             ->children()
                 ->arrayNode('orm')
                     ->beforeNormalization()
-                        ->ifTrue(static function ($v) {
+                        ->ifTrue(function ($v) {
                             if (! empty($v) && ! class_exists(EntityManager::class)) {
                                 throw new LogicException('The doctrine/orm package is required when the doctrine.orm config is set.');
                             }
 
                             return $v === null || (is_array($v) && ! array_key_exists('entity_managers', $v) && ! array_key_exists('entity_manager', $v));
                         })
-                        ->then(static function ($v) {
+                        ->then(function ($v) {
                             $v = (array) $v;
                             // Key that should not be rewritten to the entity-manager config
                             $excludedKeys  = [
@@ -435,7 +435,7 @@ class Configuration implements ConfigurationInterface
                             ->end()
                             ->validate()
                                 ->ifString()
-                                ->then(static function ($v) {
+                                ->then(function ($v) {
                                     return constant('Doctrine\Common\Proxy\AbstractProxyFactory::AUTOGENERATE_' . strtoupper($v));
                                 })
                             ->end()
@@ -491,7 +491,7 @@ class Configuration implements ConfigurationInterface
         $treeBuilder = new TreeBuilder('entity_listeners');
         $node        = $treeBuilder->getRootNode();
 
-        $normalizer = static function ($mappings) {
+        $normalizer = function ($mappings) {
             $entities = [];
 
             foreach ($mappings as $entityClass => $mapping) {
@@ -531,7 +531,7 @@ class Configuration implements ConfigurationInterface
         $node
             ->beforeNormalization()
                 // Yaml normalization
-                ->ifTrue(static function ($v) {
+                ->ifTrue(function ($v) {
                     return is_array(reset($v)) && is_string(key(reset($v)));
                 })
                 ->then($normalizer)
@@ -653,7 +653,7 @@ class Configuration implements ConfigurationInterface
                         ->prototype('array')
                             ->beforeNormalization()
                                 ->ifString()
-                                ->then(static function ($v) {
+                                ->then(function ($v) {
                                     return ['type' => $v];
                                 })
                             ->end()
@@ -698,16 +698,16 @@ class Configuration implements ConfigurationInterface
                         ->prototype('array')
                             ->beforeNormalization()
                                 ->ifString()
-                                ->then(static function ($v) {
+                                ->then(function ($v) {
                                     return ['class' => $v];
                                 })
                             ->end()
                             ->beforeNormalization()
                                 // The content of the XML node is returned as the "value" key so we need to rename it
-                                ->ifTrue(static function ($v) {
+                                ->ifTrue(function ($v) {
                                     return is_array($v) && isset($v['value']);
                                 })
-                                ->then(static function ($v) {
+                                ->then(function ($v) {
                                     $v['class'] = $v['value'];
                                     unset($v['value']);
 
@@ -742,7 +742,7 @@ class Configuration implements ConfigurationInterface
         $node
             ->beforeNormalization()
                 ->ifString()
-                ->then(static function ($v): array {
+                ->then(function ($v): array {
                     return ['type' => $v];
                 })
             ->end()

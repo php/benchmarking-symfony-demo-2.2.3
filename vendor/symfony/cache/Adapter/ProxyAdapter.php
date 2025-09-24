@@ -47,7 +47,7 @@ class ProxyAdapter implements AdapterInterface, CacheInterface, PruneableInterfa
         $this->namespaceLen = \strlen($namespace);
         $this->defaultLifetime = $defaultLifetime;
         self::$createCacheItem ??= \Closure::bind(
-            static function ($key, $innerItem, $poolHash) {
+            function ($key, $innerItem, $poolHash) {
                 $item = new CacheItem();
                 $item->key = $key;
 
@@ -71,7 +71,7 @@ class ProxyAdapter implements AdapterInterface, CacheInterface, PruneableInterfa
             CacheItem::class
         );
         self::$setInnerItem ??= \Closure::bind(
-            static function (CacheItemInterface $innerItem, CacheItem $item, $expiry = null) {
+            function (CacheItemInterface $innerItem, CacheItem $item, $expiry = null) {
                 $innerItem->set($item->pack());
                 $innerItem->expiresAt(($expiry ?? $item->expiry) ? \DateTimeImmutable::createFromFormat('U.u', sprintf('%.6F', $expiry ?? $item->expiry)) : null);
             },

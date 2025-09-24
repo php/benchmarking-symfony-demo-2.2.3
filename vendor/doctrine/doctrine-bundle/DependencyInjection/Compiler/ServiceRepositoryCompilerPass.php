@@ -26,7 +26,7 @@ final class ServiceRepositoryCompilerPass implements CompilerPassInterface
 
         $repoServiceIds = array_keys($container->findTaggedServiceIds(self::REPOSITORY_SERVICE_TAG));
 
-        $repoReferences = array_map(static function ($id) {
+        $repoReferences = array_map(function ($id) {
             return new Reference($id);
         }, $repoServiceIds);
 

@@ -94,7 +94,7 @@ class HtmlErrorRenderer implements ErrorRendererInterface
 
     public static function isDebug(RequestStack $requestStack, bool $debug): \Closure
     {
-        return static function () use ($requestStack, $debug): bool {
+        return function () use ($requestStack, $debug): bool {
             if (!$request = $requestStack->getCurrentRequest()) {
                 return $debug;
             }
@@ -105,7 +105,7 @@ class HtmlErrorRenderer implements ErrorRendererInterface
 
     public static function getAndCleanOutputBuffer(RequestStack $requestStack): \Closure
     {
-        return static function () use ($requestStack): string {
+        return function () use ($requestStack): string {
             if (!$request = $requestStack->getCurrentRequest()) {
                 return '';
             }

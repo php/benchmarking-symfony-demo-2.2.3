@@ -479,7 +479,7 @@ final class MakeEntity extends AbstractMaker implements InputAwareMakerInterface
             ],
         ];
 
-        $printSection = static function (array $sectionTypes) use ($io, &$allTypes) {
+        $printSection = function (array $sectionTypes) use ($io, &$allTypes) {
             foreach ($sectionTypes as $mainType => $subTypes) {
                 unset($allTypes[$mainType]);
                 $line = sprintf('  * <comment>%s</comment>', $mainType);
@@ -579,7 +579,7 @@ final class MakeEntity extends AbstractMaker implements InputAwareMakerInterface
             $propertyName
         ));
 
-        $askOrphanRemoval = static function (string $owningClass, string $inverseClass) use ($io) {
+        $askOrphanRemoval = function (string $owningClass, string $inverseClass) use ($io) {
             $io->text([
                 'Do you want to activate <comment>orphanRemoval</comment> on your relationship?',
                 sprintf(

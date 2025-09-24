@@ -25,7 +25,7 @@ final class InteractiveSecurityHelper
     {
         $realFirewalls = array_filter(
             $securityData['security']['firewalls'] ?? [],
-            static function ($item) {
+            function ($item) {
                 return !isset($item['security']) || true === $item['security'];
             }
         );
@@ -145,7 +145,7 @@ final class InteractiveSecurityHelper
     public function getAuthenticatorClasses(array $firewallData): array
     {
         if (isset($firewallData['guard'])) {
-            return array_filter($firewallData['guard']['authenticators'] ?? [], static function ($authenticator) {
+            return array_filter($firewallData['guard']['authenticators'] ?? [], function ($authenticator) {
                 return class_exists($authenticator);
             });
         }
@@ -156,7 +156,7 @@ final class InteractiveSecurityHelper
                 $authenticators = [$authenticators];
             }
 
-            return array_filter($authenticators, static function ($authenticator) {
+            return array_filter($authenticators, function ($authenticator) {
                 return class_exists($authenticator);
             });
         }

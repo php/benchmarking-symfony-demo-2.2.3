@@ -814,7 +814,7 @@ class QueryResultTypeWalker extends SqlWalker
 
 			if (class_exists(TypedExpression::class) && $expr instanceof TypedExpression) {
 				$enforcedType = $this->resolveDoctrineType($expr->getReturnType()->getName());
-				$type = TypeTraverser::map($type, static function (Type $type, callable $traverse) use ($enforcedType): Type {
+				$type = TypeTraverser::map($type, function (Type $type, callable $traverse) use ($enforcedType): Type {
 					if ($type instanceof UnionType || $type instanceof IntersectionType) {
 						return $traverse($type);
 					}
@@ -840,7 +840,7 @@ class QueryResultTypeWalker extends SqlWalker
 				// the driver and PHP version.
 				// Here we assume that the value may or may not be casted to
 				// string by the driver.
-				$type = TypeTraverser::map($type, static function (Type $type, callable $traverse): Type {
+				$type = TypeTraverser::map($type, function (Type $type, callable $traverse): Type {
 					if ($type instanceof UnionType || $type instanceof IntersectionType) {
 						return $traverse($type);
 					}
@@ -1350,7 +1350,7 @@ class QueryResultTypeWalker extends SqlWalker
 		}
 
 		if ($enumType !== null) {
-			$enumTypes = array_map(static function ($enumType) {
+			$enumTypes = array_map(function ($enumType) {
 				return ConstantTypeHelper::getTypeFromValue($enumType->value);
 			}, $enumType::cases());
 			$enumType = TypeCombinator::union(...$enumTypes);
@@ -1367,7 +1367,7 @@ class QueryResultTypeWalker extends SqlWalker
 
 	private function toNumericOrNull(Type $type): Type
 	{
-		return TypeTraverser::map($type, static function (Type $type, callable $traverse): Type {
+		return TypeTraverser::map($type, function (Type $type, callable $traverse): Type {
 			if ($type instanceof UnionType || $type instanceof IntersectionType) {
 				return $traverse($type);
 			}

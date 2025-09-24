@@ -13,7 +13,7 @@ namespace Symfony\Component\DependencyInjection\Loader\Configurator;
 
 use Symfony\Component\HttpClient\DataCollector\HttpClientDataCollector;
 
-return static function (ContainerConfigurator $container) {
+return function (ContainerConfigurator $container) {
     $container->services()
         ->set('data_collector.http_client', HttpClientDataCollector::class)
             ->tag('data_collector', [

@@ -75,7 +75,7 @@ EOF
         $rows = [];
 
         $dump = new Dumper($output);
-        $dump = static function (?string $v) use ($dump) {
+        $dump = function (?string $v) use ($dump) {
             return null === $v ? '******' : $dump($v);
         };
 

@@ -267,7 +267,7 @@ class SchemaTool
                             $targetEntity = current(
                                 array_filter(
                                     $classes,
-                                    static function (ClassMetadata $class) use ($idMapping): bool {
+                                    function (ClassMetadata $class) use ($idMapping): bool {
                                         return $class->name === $idMapping['targetEntity'];
                                     }
                                 )
@@ -1002,7 +1002,7 @@ class SchemaTool
         }
 
         // whitelist assets we already know about in $toSchema, use the existing filter otherwise
-        $config->setSchemaAssetsFilter(static function ($asset) use ($previousFilter, $toSchema): bool {
+        $config->setSchemaAssetsFilter(function ($asset) use ($previousFilter, $toSchema): bool {
             $assetName = $asset instanceof AbstractAsset ? $asset->getName() : $asset;
 
             return $toSchema->hasTable($assetName) || $toSchema->hasSequence($assetName) || $previousFilter($asset);

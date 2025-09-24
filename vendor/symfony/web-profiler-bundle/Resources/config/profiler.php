@@ -20,7 +20,7 @@ use Symfony\Bundle\WebProfilerBundle\Twig\WebProfilerExtension;
 use Symfony\Component\HttpKernel\Debug\FileLinkFormatter;
 use Symfony\Component\VarDumper\Dumper\HtmlDumper;
 
-return static function (ContainerConfigurator $container) {
+return function (ContainerConfigurator $container) {
     $container->services()
 
         ->set('web_profiler.controller.profiler', ProfilerController::class)

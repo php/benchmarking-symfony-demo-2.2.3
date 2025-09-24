@@ -29,7 +29,7 @@ final class LiveFormUtility
      */
     public static function removePathsNotInData(array $paths, array $data): array
     {
-        return array_values(array_filter($paths, static function ($path) use ($data) {
+        return array_values(array_filter($paths, function ($path) use ($data) {
             $parts = explode('.', $path);
             while (\count($parts) > 0) {
                 $part = $parts[0];

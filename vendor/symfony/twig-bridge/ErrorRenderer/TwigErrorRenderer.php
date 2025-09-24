@@ -57,7 +57,7 @@ class TwigErrorRenderer implements ErrorRendererInterface
 
     public static function isDebug(RequestStack $requestStack, bool $debug): \Closure
     {
-        return static function () use ($requestStack, $debug): bool {
+        return function () use ($requestStack, $debug): bool {
             if (!$request = $requestStack->getCurrentRequest()) {
                 return $debug;
             }

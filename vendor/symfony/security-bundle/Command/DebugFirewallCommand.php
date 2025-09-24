@@ -216,7 +216,7 @@ EOF
         $io->table(
             ['Classname'],
             array_map(
-                static function ($authenticator) {
+                function ($authenticator) {
                     return [
                         $authenticator::class,
                     ];

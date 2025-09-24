@@ -451,8 +451,8 @@ class Configuration implements ConfigurationInterface
                 ->arrayNode('process_psr_3_messages')
                     ->addDefaultsIfNotSet()
                     ->beforeNormalization()
-                        ->ifTrue(static function ($v) { return !\is_array($v); })
-                        ->then(static function ($v) { return ['enabled' => $v]; })
+                        ->ifTrue(function ($v) { return !\is_array($v); })
+                        ->then(function ($v) { return ['enabled' => $v]; })
                     ->end()
                     ->children()
                         ->booleanNode('enabled')->defaultNull()->end()
@@ -615,7 +615,7 @@ class Configuration implements ConfigurationInterface
                 ->variableNode('console_formatter_options')
                     ->defaultValue([])
                     ->validate()
-                        ->ifTrue(static function ($v) { return !is_array($v); })
+                        ->ifTrue(function ($v) { return !is_array($v); })
                         ->thenInvalid('The console_formatter_options must be an array.')
                     ->end()
                 ->end()
@@ -634,7 +634,7 @@ class Configuration implements ConfigurationInterface
 
         $handlerNode
             ->beforeNormalization()
-                ->always(static function ($v) {
+                ->always(function ($v) {
                     if (empty($v['console_formatter_options']) && !empty($v['console_formater_options'])) {
                         $v['console_formatter_options'] = $v['console_formater_options'];
                     }
@@ -643,7 +643,7 @@ class Configuration implements ConfigurationInterface
                 })
             ->end()
             ->validate()
-                ->always(static function ($v) { unset($v['console_formater_options']); return $v; })
+                ->always(function ($v) { unset($v['console_formater_options']); return $v; })
             ->end()
             ->validate()
                 ->ifTrue(function ($v) { return 'service' === $v['type'] && !empty($v['formatter']); })

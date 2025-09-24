@@ -212,7 +212,7 @@ SQL,
         $names = $this->listSchemaNames();
         $paths = $this->getSchemaSearchPaths();
 
-        $this->existingSchemaPaths = array_filter($paths, static function ($v) use ($names): bool {
+        $this->existingSchemaPaths = array_filter($paths, function ($v) use ($names): bool {
             return in_array($v, $names, true);
         });
     }

@@ -73,7 +73,7 @@ class DiffGenerator
     ): string {
         if ($filterExpression !== null) {
             $this->dbalConfiguration->setSchemaAssetsFilter(
-                static function ($assetName) use ($filterExpression) {
+                function ($assetName) use ($filterExpression) {
                     if ($assetName instanceof AbstractAsset) {
                         $assetName = $assetName->getName();
                     }

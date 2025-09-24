@@ -59,8 +59,8 @@ class Configuration implements ConfigurationInterface
                     ->useAttributeAsKey('service')
                     ->defaultValue([])
                     ->validate()
-                        ->ifTrue(static function ($v): bool {
-                            return count(array_filter(array_keys($v), static function (string $doctrineService): bool {
+                        ->ifTrue(function ($v): bool {
+                            return count(array_filter(array_keys($v), function (string $doctrineService): bool {
                                 return strpos($doctrineService, 'Doctrine\Migrations\\') !== 0;
                             })) !== 0;
                         })
@@ -74,8 +74,8 @@ class Configuration implements ConfigurationInterface
                     ->useAttributeAsKey('factory')
                     ->defaultValue([])
                     ->validate()
-                        ->ifTrue(static function ($v): bool {
-                            return count(array_filter(array_keys($v), static function (string $doctrineService): bool {
+                        ->ifTrue(function ($v): bool {
+                            return count(array_filter(array_keys($v), function (string $doctrineService): bool {
                                 return strpos($doctrineService, 'Doctrine\Migrations\\') !== 0;
                             })) !== 0;
                         })
@@ -131,7 +131,7 @@ class Configuration implements ConfigurationInterface
                     ->defaultValue(false)
                     ->info('Organize migrations mode. Possible values are: "BY_YEAR", "BY_YEAR_AND_MONTH", false')
                     ->validate()
-                        ->ifTrue(static function ($v) use ($organizeMigrationModes): bool {
+                        ->ifTrue(function ($v) use ($organizeMigrationModes): bool {
                             if ($v === false) {
                                 return false;
                             }
@@ -142,7 +142,7 @@ class Configuration implements ConfigurationInterface
                     ->end()
                     ->validate()
                         ->ifString()
-                            ->then(static function ($v) {
+                            ->then(function ($v) {
                                 return constant('Doctrine\Migrations\Configuration\Configuration::VERSIONS_ORGANIZATION_' . strtoupper($v));
                             })
                     ->end()

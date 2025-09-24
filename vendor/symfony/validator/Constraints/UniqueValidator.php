@@ -61,7 +61,7 @@ class UniqueValidator extends ConstraintValidator
     private function getNormalizer(Unique $unique): callable
     {
         if (null === $unique->normalizer) {
-            return static function ($value) {
+            return function ($value) {
                 return $value;
             };
         }

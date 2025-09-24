@@ -57,7 +57,7 @@ class TagAwareAdapter implements TagAwareAdapterInterface, TagAwareCacheInterfac
         $this->tags = $tagsPool ?? $itemsPool;
         $this->knownTagVersionsTtl = $knownTagVersionsTtl;
         self::$setCacheItemTags ??= \Closure::bind(
-            static function (array $items, array $itemTags) {
+            function (array $items, array $itemTags) {
                 foreach ($items as $key => $item) {
                     $item->isTaggable = true;
 
@@ -77,7 +77,7 @@ class TagAwareAdapter implements TagAwareAdapterInterface, TagAwareCacheInterfac
             CacheItem::class
         );
         self::$setTagVersions ??= \Closure::bind(
-            static function (array $items, array $tagVersions) {
+            function (array $items, array $tagVersions) {
                 foreach ($items as $item) {
                     $item->newMetadata[CacheItem::METADATA_TAGS] = array_intersect_key($tagVersions, $item->newMetadata[CacheItem::METADATA_TAGS] ?? []);
                 }
@@ -86,7 +86,7 @@ class TagAwareAdapter implements TagAwareAdapterInterface, TagAwareCacheInterfac
             CacheItem::class
         );
         self::$getTagsByKey ??= \Closure::bind(
-            static function ($deferred) {
+            function ($deferred) {
                 $tagsByKey = [];
                 foreach ($deferred as $key => $item) {
                     $tagsByKey[$key] = $item->newMetadata[CacheItem::METADATA_TAGS] ?? [];
@@ -99,7 +99,7 @@ class TagAwareAdapter implements TagAwareAdapterInterface, TagAwareCacheInterfac
             CacheItem::class
         );
         self::$saveTags ??= \Closure::bind(
-            static function (AdapterInterface $tagsAdapter, array $tags) {
+            function (AdapterInterface $tagsAdapter, array $tags) {
                 ksort($tags);
 
                 foreach ($tags as $v) {

@@ -17,7 +17,7 @@ use Symfony\Component\Security\Http\AccessToken\HeaderAccessTokenExtractor;
 use Symfony\Component\Security\Http\AccessToken\QueryAccessTokenExtractor;
 use Symfony\Component\Security\Http\Authenticator\AccessTokenAuthenticator;
 
-return static function (ContainerConfigurator $container) {
+return function (ContainerConfigurator $container) {
     $container->services()
         ->set('security.access_token_extractor.header', HeaderAccessTokenExtractor::class)
         ->set('security.access_token_extractor.query_string', QueryAccessTokenExtractor::class)

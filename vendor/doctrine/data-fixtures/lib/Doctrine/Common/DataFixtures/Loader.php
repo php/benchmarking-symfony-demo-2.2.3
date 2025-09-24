@@ -242,7 +242,7 @@ class Loader
     private function orderFixturesByNumber(): void
     {
         $this->orderedFixtures = $this->fixtures;
-        usort($this->orderedFixtures, static function (FixtureInterface $a, FixtureInterface $b): int {
+        usort($this->orderedFixtures, function (FixtureInterface $a, FixtureInterface $b): int {
             if ($a instanceof OrderedFixtureInterface && $b instanceof OrderedFixtureInterface) {
                 if ($a->getOrder() === $b->getOrder()) {
                     return 0;

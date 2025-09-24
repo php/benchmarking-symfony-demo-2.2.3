@@ -45,7 +45,7 @@ class PHPCRExecutor extends AbstractExecutor
     {
         $that = $this;
 
-        $function = static function ($dm) use ($append, $that, $fixtures) {
+        $function = function ($dm) use ($append, $that, $fixtures) {
             if ($append === false) {
                 $that->purge();
             }

@@ -86,7 +86,7 @@ final class ParameterDynamicReturnTypeExtension implements DynamicMethodReturnTy
 
 	public function isMethodSupported(MethodReflection $methodReflection): bool
 	{
-		$methods = array_filter([$this->methodGet, $this->methodHas], static function (?string $method): bool {
+		$methods = array_filter([$this->methodGet, $this->methodHas], function (?string $method): bool {
 			return $method !== null;
 		});
 

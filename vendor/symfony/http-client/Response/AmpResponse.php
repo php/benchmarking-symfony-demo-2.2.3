@@ -67,7 +67,7 @@ final class AmpResponse implements ResponseInterface, StreamableInterface
             $request->setHeader('Accept-Encoding', 'gzip');
         }
 
-        $this->initializer = static function (self $response) {
+        $this->initializer = function (self $response) {
             return null !== $response->options;
         };
 
@@ -91,8 +91,8 @@ final class AmpResponse implements ResponseInterface, StreamableInterface
         $info['max_duration'] = $options['max_duration'];
         $info['debug'] = '';
 
-        $onProgress = $options['on_progress'] ?? static function () {};
-        $onProgress = $this->onProgress = static function () use (&$info, $onProgress) {
+        $onProgress = $options['on_progress'] ?? function () {};
+        $onProgress = $this->onProgress = function () use (&$info, $onProgress) {
             $info['total_time'] = microtime(true) - $info['start_time'];
             $onProgress((int) $info['size_download'], ((int) (1 + $info['download_content_length']) ?: 1) - 1, (array) $info);
         };
@@ -103,11 +103,11 @@ final class AmpResponse implements ResponseInterface, StreamableInterface
         $throttleWatcher = null;
 
         $this->id = $id = self::$nextId++;
-        Loop::defer(static function () use ($request, $multi, &$id, &$info, &$headers, $canceller, &$options, $onProgress, &$handle, $logger, &$pause) {
+        Loop::defer(function () use ($request, $multi, &$id, &$info, &$headers, $canceller, &$options, $onProgress, &$handle, $logger, &$pause) {
             return new Coroutine(self::generateResponse($request, $multi, $id, $info, $headers, $canceller, $options, $onProgress, $handle, $logger, $pause));
         });
 
-        $info['pause_handler'] = static function (float $duration) use (&$throttleWatcher, &$pauseDeferred, &$pause) {
+        $info['pause_handler'] = function (float $duration) use (&$throttleWatcher, &$pauseDeferred, &$pause) {
             if (null !== $throttleWatcher) {
                 Loop::cancel($throttleWatcher);
             }
@@ -119,7 +119,7 @@ final class AmpResponse implements ResponseInterface, StreamableInterface
                 $pauseDeferred = new Deferred();
                 $deferred->resolve();
             } else {
-                $throttleWatcher = Loop::delay(ceil(1000 * $duration), static function () use (&$pauseDeferred) {
+                $throttleWatcher = Loop::delay(ceil(1000 * $duration), function () use (&$pauseDeferred) {
                     $deferred = $pauseDeferred;
                     $pauseDeferred = new Deferred();
                     $deferred->resolve();
@@ -131,7 +131,7 @@ final class AmpResponse implements ResponseInterface, StreamableInterface
         $multi->openHandles[$id] = $id;
         ++$multi->responseCount;
 
-        $this->canary = new Canary(static function () use ($canceller, $multi, $id) {
+        $this->canary = new Canary(function () use ($canceller, $multi, $id) {
             $canceller->cancel();
             unset($multi->openHandles[$id], $multi->handlesActivity[$id]);
         });
@@ -205,7 +205,7 @@ final class AmpResponse implements ResponseInterface, StreamableInterface
     private static function select(ClientState $multi, float $timeout): int
     {
         $timeout += microtime(true);
-        self::$delay = Loop::defer(static function () use ($timeout) {
+        self::$delay = Loop::defer(function () use ($timeout) {
             if (0 < $timeout -= microtime(true)) {
                 self::$delay = Loop::delay(ceil(1000 * $timeout), Loop::stop(...));
             } else {
@@ -220,7 +220,7 @@ final class AmpResponse implements ResponseInterface, StreamableInterface
 
     private static function generateResponse(Request $request, AmpClientState $multi, string $id, array &$info, array &$headers, CancellationTokenSource $canceller, array &$options, \Closure $onProgress, &$handle, ?LoggerInterface $logger, Promise &$pause): \Generator
     {
-        $request->setInformationalResponseHandler(static function (Response $response) use ($multi, $id, &$info, &$headers) {
+        $request->setInformationalResponseHandler(function (Response $response) use ($multi, $id, &$info, &$headers) {
             self::addResponseHeaders($response, $info, $headers);
             $multi->handlesActivity[$id][] = new InformationalChunk($response->getStatus(), $response->getHeaders());
             self::stopLoop();

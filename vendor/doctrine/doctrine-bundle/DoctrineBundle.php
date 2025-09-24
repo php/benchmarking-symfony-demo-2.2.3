@@ -90,7 +90,7 @@ class DoctrineBundle extends Bundle
             // See https://github.com/symfony/symfony/pull/3419 for usage of references
             $container = &$this->container;
 
-            $proxyGenerator = static function ($proxyDir, $proxyNamespace, $class) use (&$container): void {
+            $proxyGenerator = function ($proxyDir, $proxyNamespace, $class) use (&$container): void {
                 $originalClassName = ClassUtils::getRealClass($class);
                 $registry          = $container->get('doctrine');
                 assert($registry instanceof Registry);

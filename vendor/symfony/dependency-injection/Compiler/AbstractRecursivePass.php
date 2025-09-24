@@ -122,7 +122,7 @@ abstract class AbstractRecursivePass implements CompilerPassInterface
 
         if (\is_string($factory = $definition->getFactory())) {
             if (str_starts_with($factory, '@=')) {
-                return new \ReflectionFunction(static function (...$args) {});
+                return new \ReflectionFunction(function (...$args) {});
             }
 
             if (!\function_exists($factory)) {
@@ -206,7 +206,7 @@ abstract class AbstractRecursivePass implements CompilerPassInterface
 
         if (!$r->hasMethod($method)) {
             if ($r->hasMethod('__call') && ($r = $r->getMethod('__call')) && $r->isPublic()) {
-                return new \ReflectionMethod(static function (...$arguments) {}, '__invoke');
+                return new \ReflectionMethod(function (...$arguments) {}, '__invoke');
             }
 
             throw new RuntimeException(sprintf('Invalid service "%s": method "%s()" does not exist.', $this->currentId, $class !== $this->currentId ? $class.'::'.$method : $method));

@@ -14,7 +14,7 @@ namespace Symfony\Component\DependencyInjection\Loader\Configurator;
 use Symfony\Bundle\FrameworkBundle\CacheWarmer\CachePoolClearerCacheWarmer;
 use Symfony\Component\Cache\DataCollector\CacheDataCollector;
 
-return static function (ContainerConfigurator $container) {
+return function (ContainerConfigurator $container) {
     $container->services()
         // DataCollector (public to prevent inlining, made private in CacheCollectorPass)
         ->set('data_collector.cache', CacheDataCollector::class)

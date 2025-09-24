@@ -201,7 +201,7 @@ abstract class Type
     public static function getTypesMap()
     {
         return array_map(
-            static function (Type $type): string {
+            function (Type $type): string {
                 return get_class($type);
             },
             self::getTypeRegistry()->getMap(),

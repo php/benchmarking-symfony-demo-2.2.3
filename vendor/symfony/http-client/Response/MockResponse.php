@@ -121,7 +121,7 @@ class MockResponse implements ResponseInterface, StreamableInterface
         $response->requestOptions = $options;
         $response->id = ++self::$idSequence;
         $response->shouldBuffer = $options['buffer'] ?? true;
-        $response->initializer = static function (self $response) {
+        $response->initializer = function (self $response) {
             return \is_array($response->body[0] ?? null);
         };
 
@@ -215,7 +215,7 @@ class MockResponse implements ResponseInterface, StreamableInterface
      */
     private static function writeRequest(self $response, array $options, ResponseInterface $mock): void
     {
-        $onProgress = $options['on_progress'] ?? static function () {};
+        $onProgress = $options['on_progress'] ?? function () {};
         $response->info += $mock->getInfo() ?: [];
 
         // simulate "size_upload" if it is set
@@ -258,7 +258,7 @@ class MockResponse implements ResponseInterface, StreamableInterface
      */
     private static function readResponse(self $response, array $options, ResponseInterface $mock, int &$offset): void
     {
-        $onProgress = $options['on_progress'] ?? static function () {};
+        $onProgress = $options['on_progress'] ?? function () {};
 
         // populate info related to headers
         $info = $mock->getInfo() ?: [];

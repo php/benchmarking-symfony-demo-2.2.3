@@ -1009,7 +1009,7 @@ class SecurityExtension extends Extension implements PrependExtensionInterface
 
     private function isValidIps(string|array $ips): bool
     {
-        $ipsList = array_reduce((array) $ips, static function (array $ips, string $ip) {
+        $ipsList = array_reduce((array) $ips, function (array $ips, string $ip) {
             return array_merge($ips, preg_split('/\s*,\s*/', $ip));
         }, []);
 

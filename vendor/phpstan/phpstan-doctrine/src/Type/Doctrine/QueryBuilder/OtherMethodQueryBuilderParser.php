@@ -115,7 +115,7 @@ class OtherMethodQueryBuilderParser
 
 		$queryBuilderTypes = [];
 
-		$nodeScopeResolver->processNodes($methodNode->stmts, $methodScope, static function (Node $node, Scope $scope) use (&$queryBuilderTypes): void {
+		$nodeScopeResolver->processNodes($methodNode->stmts, $methodScope, function (Node $node, Scope $scope) use (&$queryBuilderTypes): void {
 			if (!$node instanceof Return_ || $node->expr === null) {
 				return;
 			}

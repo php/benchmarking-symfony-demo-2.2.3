@@ -117,7 +117,7 @@ class DoctrineExtension extends AbstractExtension
 
         return preg_replace_callback(
             '/\?|((?<!:):[a-z0-9_]+)/i',
-            static function ($matches) use ($parameters, &$i) {
+            function ($matches) use ($parameters, &$i) {
                 $key = substr($matches[0], 1);
 
                 if (! array_key_exists($i, $parameters) && ($key === false || ! array_key_exists($key, $parameters))) {

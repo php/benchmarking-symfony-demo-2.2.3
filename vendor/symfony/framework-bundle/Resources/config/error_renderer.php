@@ -13,7 +13,7 @@ namespace Symfony\Component\DependencyInjection\Loader\Configurator;
 
 use Symfony\Component\ErrorHandler\ErrorRenderer\HtmlErrorRenderer;
 
-return static function (ContainerConfigurator $container) {
+return function (ContainerConfigurator $container) {
     $container->services()
         ->set('error_handler.error_renderer.html', HtmlErrorRenderer::class)
             ->args([

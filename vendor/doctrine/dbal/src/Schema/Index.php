@@ -355,7 +355,7 @@ class Index extends AbstractAsset implements Constraint
      */
     private function hasSameColumnLengths(self $other): bool
     {
-        $filter = static function (?int $length): bool {
+        $filter = function (?int $length): bool {
             return $length !== null;
         };
 

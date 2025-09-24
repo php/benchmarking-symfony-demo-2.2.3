@@ -249,7 +249,7 @@ class Deprecation
 
     public static function getUniqueTriggeredDeprecationsCount(): int
     {
-        return array_reduce(self::$ignoredLinks, static function (int $carry, int $count) {
+        return array_reduce(self::$ignoredLinks, function (int $carry, int $count) {
             return $carry + $count;
         }, 0);
     }

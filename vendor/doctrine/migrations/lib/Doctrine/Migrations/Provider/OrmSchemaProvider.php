@@ -32,7 +32,7 @@ final class OrmSchemaProvider implements SchemaProvider
         /** @var array<int, ClassMetadata<object>> $metadata */
         $metadata = $this->entityManager->getMetadataFactory()->getAllMetadata();
 
-        usort($metadata, static function (ClassMetadata $a, ClassMetadata $b): int {
+        usort($metadata, function (ClassMetadata $a, ClassMetadata $b): int {
             return $a->getTableName() <=> $b->getTableName();
         });
 

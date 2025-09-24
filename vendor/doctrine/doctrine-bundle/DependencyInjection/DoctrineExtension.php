@@ -155,7 +155,7 @@ class DoctrineExtension extends AbstractDoctrineExtension
 
         $container->registerForAutoconfiguration(MiddlewareInterface::class)->addTag('doctrine.middleware');
 
-        $container->registerAttributeForAutoconfiguration(AsMiddleware::class, static function (ChildDefinition $definition, AsMiddleware $attribute) {
+        $container->registerAttributeForAutoconfiguration(AsMiddleware::class, function (ChildDefinition $definition, AsMiddleware $attribute) {
             if ($attribute->connections === []) {
                 $definition->addTag('doctrine.middleware');
 
@@ -532,7 +532,7 @@ class DoctrineExtension extends AbstractDoctrineExtension
         $container->registerForAutoconfiguration(AbstractIdGenerator::class)
             ->addTag(IdGeneratorPass::ID_GENERATOR_TAG);
 
-        $container->registerAttributeForAutoconfiguration(AsEntityListener::class, static function (ChildDefinition $definition, AsEntityListener $attribute) {
+        $container->registerAttributeForAutoconfiguration(AsEntityListener::class, function (ChildDefinition $definition, AsEntityListener $attribute) {
             $definition->addTag('doctrine.orm.entity_listener', [
                 'event'          => $attribute->event,
                 'method'         => $attribute->method,
@@ -541,7 +541,7 @@ class DoctrineExtension extends AbstractDoctrineExtension
                 'entity'         => $attribute->entity,
             ]);
         });
-        $container->registerAttributeForAutoconfiguration(AsDoctrineListener::class, static function (ChildDefinition $definition, AsDoctrineListener $attribute) {
+        $container->registerAttributeForAutoconfiguration(AsDoctrineListener::class, function (ChildDefinition $definition, AsDoctrineListener $attribute) {
             $definition->addTag('doctrine.event_listener', [
                 'event'      => $attribute->event,
                 'priority'   => $attribute->priority,

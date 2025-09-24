@@ -164,7 +164,7 @@ EOT
 
         $matches = array_filter(
             $this->getMappedEntities($entityManager),
-            static function ($mappedEntity) use ($entityName) {
+            function ($mappedEntity) use ($entityName) {
                 return preg_match('{' . preg_quote($entityName) . '}', $mappedEntity);
             }
         );

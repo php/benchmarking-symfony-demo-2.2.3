@@ -85,7 +85,7 @@ final class AvailableMigrationsList implements Countable
 
     public function newSubset(ExecutedMigrationsList $executedMigrations): self
     {
-        return new self(array_filter($this->getItems(), static function (AvailableMigration $migration) use ($executedMigrations): bool {
+        return new self(array_filter($this->getItems(), function (AvailableMigration $migration) use ($executedMigrations): bool {
             return ! $executedMigrations->hasMigration($migration->getVersion());
         }));
     }
